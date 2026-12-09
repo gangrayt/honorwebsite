@@ -4,7 +4,7 @@ R = "https://world.honorofkings.com/zlkdatasys/yuzhouzhan"
 def al(u):
     for d in range(4):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "hok-rehber/1.0"}), timeout=40) as r:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "honorwebsite/1.0"}), timeout=40) as r:
                 return json.loads(r.read())
         except Exception as e:
             if d == 3: print("HATA", u, e, file=sys.stderr); return None

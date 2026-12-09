@@ -13,6 +13,9 @@ Honor of Kings için Türkçe kahraman ve eşya rehberi: 113 kahraman (sınıf, 
 | `banner.webp`, `profil.webp` | Kanalın afişi ve simgesi (kanalın kendi görsellerinden) |
 | `araclar/cek.py` | Veriyi kaynaklardan çeker |
 | `araclar/cevir.py` | Eşya özelliklerini ve pasiflerini Türkçeye çevirir |
+| `araclar/cek_tr.py`, `kahraman_tr.py`, `esya_tr.py` | Resmî Türkçe kahraman metinleri, eşya Türkçe adları ve açıklamaları |
+| `araclar/ekran.js` | Ekran görüntüsüyle görünüm denetimi |
+| `NOTLAR.md` | Veri alanları, betiklerin sırası ve kararlar |
 
 ## Bağlantı eklemek
 "Kanal hakkında" bölümündeki bağlantılar `index.html` içindeki `BAGLANTI` listesinden gelir. Yeni bir sosyal medya hesabı için bu listeye bir satır eklenir.

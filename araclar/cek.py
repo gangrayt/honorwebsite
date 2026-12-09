@@ -6,7 +6,7 @@ OUT = pathlib.Path(sys.argv[1])
 (OUT / "ikon").mkdir(parents=True, exist_ok=True)
 RESMI = "https://world.honorofkings.com"
 FANDOM = "https://honor-of-kings.fandom.com/api.php"
-UA = {"User-Agent": "hok-rehber/1.0"}
+UA = {"User-Agent": "honorwebsite/1.0"}
 
 
 def al(url, ikili=False):

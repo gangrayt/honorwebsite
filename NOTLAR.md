@@ -1,0 +1,56 @@
+# Geliştirme notları
+
+Bu dosya sitenin nasıl kurulduğunu, verinin nereden geldiğini ve alınan kararları tutar. Yeni bir değişiklikten sonra en alttaki "Geçmiş" bölümüne kayıt eklenir.
+
+## Veri kaynakları
+
+### Resmî site: world.honorofkings.com
+- Kahraman listesi: `/zlkdatasys/yuzhouzhan/list/heroList-{en|tr}.json`. Liste `yzzyxl_5891` anahtarı altında. 2026-12-08'de 113 kahraman vardı.
+  - Alanlar: `mz_6951` ad, `id_6123` numara, `zy_2816` sınıf, `yxqy_2536` bölge, `ch_1965` unvan. Unvan Türkçe veride de İngilizce.
+- Kahraman ayrıntısı: `/zlkdatasys/yuzhouzhan/hero/detail/{en|tr}/<no>.json`.
+  - `tc_4252` söz, `js_8921` kısa hikâye, `sf_5061` kimlik, `zzyx_4309` tür, `sg_9187` boy (cm), `zyyx_9786` yer.
+  - `yxicon_3188` kare portre (451×484 PNG), `kvmdsb_4635` dikey ana görsel (750×865).
+  - `pfjslb_6522[].pfjsbt_8473` kostüm adları. Bu alan bazen düz metin geliyor, kodda kontrol var.
+- Listede koridor ve popülerlik yok; yalnız sınıf var.
+
+### Topluluk wiki'si: honor-of-kings.fandom.com
+- Sayfa metni: `api.php?action=parse&page=<Sayfa_adı>&prop=wikitext&format=json`.
+- `Infobox hero`: `lane` (koridor), uzmanlık, yetenek adları.
+- `Infobox item`: `class`, `level`, `effect` (özellik ve pasif), `price`, `recipe`. 2026-12-08'de 132 eşya vardı.
+- Eşya kategorileri: `Physical items`, `Magical items`, `Defense items`, `Movement items`, `Jungling items`, `Roaming items`.
+- Seviye kategorileri: `Novice`, `Intermediate`, `Advanced`, `Enchanted items`.
+- Metin CC BY-SA lisanslı; kaynak gösterilir. Küçük bir topluluk, bazı değerler hatalı ya da eski olabilir. Örneğin Doomsday için "+40% Physical Attack" yazıyor. Kaynaktaki haliyle bırakıldı.
+
+### camp.honorofkings.com
+- Preact uygulaması, API `api-camp.honorofkings.com` (ör. `/api/herowiki/getallherobriefinfo`).
+- Eşya verisi oyun girişi istiyor. Bu yüzden eşyaların resmî Türkçe adları alınamadı.
+
+## Veriyi yeniden üretmek
+1. `python3 araclar/cek.py veri/` → resmî İngilizce kahraman verisi, Fandom kahramanları ve eşyaları, `veri/veri.json` ve `veri/ikon/`.
+2. `python3 araclar/cevir.py veri/veri.json` → eşya özellik ve pasiflerini Türkçeye çevirir. İngilizce asıl metin `*_en` alanlarında kalır.
+3. `python3 araclar/cek_tr.py veri/tr.json` → resmî Türkçe kahraman listesi ve ayrıntıları.
+4. `python3 araclar/kahraman_tr.py veri.json veri/tr.json` → Türkçe hikâye, söz, kimlik, yer, tür, bölge ve kostümleri ekler. Fandom uzmanlıklarını çevirir (`UZ` sözlüğü).
+5. `python3 araclar/esya_tr.py veri.json` → eşya Türkçe adı (`ad_tr`, `AD` sözlüğü) ve "ne işe yarar" cümlesi (`ne`).
+
+Sıra önemli: 4 ve 5, 2'nin çıktısı üzerinde çalışır.
+
+## veri.json biçimi
+- `kahraman[]`: `no, ad, unvan, sinif[], bolge, yer, soz, ozet, tur, boy, kimlik, kostum[], koridor[], uzman, yetenek[], fandom, ikon, benim` ve `*_en` yedekleri. `benim`, kanalda oynanan kahramanları işaretler; bunlar başlıktaki yelpazede görünür.
+- `esya[]`: `ad, ad_tr, ne, kat, sev, fiyat, ozellik, pasif, ozellik_en, pasif_en, tarif[]`. `tarif` İngilizce adla tutulur, sayfa Türkçe adı gösterir.
+
+## Kararlar
+- Kahraman metinleri resmî Türkçe veriden gelir, çeviri yapılmaz.
+- Eşya adları ve açıklamaları benim çevirim. Oyundaki Türkçe adlardan farklı olabilir; sayfanın altında belirtiliyor ve İngilizce ad her kartta küçük yazıyla duruyor.
+- Sayfa yalnız açık renkte: kemik rengi zemin, siyah yazı, parlak sarı vurgu.
+- Kanalın adının kökeni (Gangra) sayfada anlatılmıyor; kullanıcı istemedi.
+- Sosyal bağlantılar `index.html` içindeki `BAGLANTI` listesinden gelir.
+
+## Sayfayı denetlemek
+- Yerelde sunucu: `python3 -m http.server 8765`.
+- `node araclar/ekran.js` masaüstü (1380 px) ve telefon (390 px) ekran görüntüleri alır. Sayfa hatalarını ve yatay taşmayı (`scrollWidth`) yazdırır. Playwright gerekir.
+
+## Geçmiş
+- 2026-12-08: İlk sürüm. 113 kahraman ve 132 eşya; arama ve süzgeçler. Eşya özellikleri ve pasifleri Türkçeye çevrildi.
+- 2026-12-09: Açık renkli tasarım, GANGRA logosu ve "Kanal hakkında" bölümü. Ardından modern tasarım: cam üst çubuk, hap sekmeler, kahraman yelpazesi, yeni kartlar.
+- 2026-12-09: Resmî Türkçe kahraman hikâyeleri ve sözleri, eşyaların Türkçe adları ve "ne işe yarar" satırları.
+- 2026-12-09: Site `gangrayt/honorwebsite` deposuna taşındı. Yayın: GitHub Pages, `main` dalı, kök klasör.
