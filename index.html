@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honor of Kings Rehberi</title>
+<meta name="claude:search" content="GANGRA YT YouTube kanalının Türkçe Honor of Kings rehberi: 113 kahramanın sınıfı, koridoru, bölgesi, yetenek adları, kostümleri ve hikâyesi ile eşyaların fiyatı, Türkçe özellik ve pasif açıklamaları ve tarifleri; kanal hakkında bölümü ve bağlantıları. Kahramanlar resimli kartlarda, eşyalar mağaza kartlarında; arama ve süzgeçlerle gezilir. Açık, modern bir MOBA ansiklopedisi; beyaz kartlar, siyah yazı ve parlak sarı vurgu.">
+<link rel="icon" href="profil.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a channel's fan reference, bright, modern, friendly
+   IDEA the in-game hero gallery and item shop, redrawn as a clean light app in the channel's identity
+   PICTURE the hero grid itself; in the header a fan of the eight heroes the channel plays
+   COLOUR warm white ground, white cards, ink text, bright yellow #F4C61B accent; item categories in muted hues
+   TYPE Montserrat 800/900 display + Inter text
+   LAYOUT glass top bar with logo, pill tabs and YouTube; hero band with title left and hero fan right; filter card; card grid. Phone: tabs under logo, fan under title, 2-column grid */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#F8F5EE;--ink:#17150F;--card:#FFFFFF;--line:#E9E2D3;--soft:#6E6656;--sari:#F4C61B;--sari2:#FFF4C7;--koyu:#17150F;--kemik:#ECE6DA;--resim:#F1EBDD;--golge:0 1px 2px rgba(23,21,15,.05),0 8px 24px -12px rgba(23,21,15,.18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Montserrat,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+:focus-visible{outline:3px solid var(--sari);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.marka{display:flex;align-items:center;text-decoration:none;flex:none}
+.wm{height:24px;width:auto;color:var(--ink);display:block}
+.sekme{display:flex;gap:4px;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.sekme a{flex:none;display:flex;align-items:center;height:38px;padding:0 18px;border-radius:999px;text-decoration:none;font:700 14px Montserrat,sans-serif;color:var(--soft);white-space:nowrap}
+.sekme a:hover{color:var(--ink)}
+.sekme a[aria-current]{background:var(--ink);color:#fff}
+.yt{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--sari);color:var(--koyu);font:800 14px Montserrat,sans-serif;text-decoration:none;white-space:nowrap;flex:none;box-shadow:0 6px 16px -8px rgba(196,150,0,.8)}
+.yt:hover{transform:translateY(-1px)}
+.yt svg{width:22px;height:16px}
+.kisa{display:none}
+.ust{background:radial-gradient(1200px 400px at 85% 0%,#FFF1BF 0,rgba(255,241,191,0) 60%),linear-gradient(#FFFDF8,var(--bg));border-bottom:1px solid var(--line)}
+.ust .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(28px,5vw,56px)}
+.rozetc{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 4px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--soft)}
+.rozetc img{width:24px;height:24px;border-radius:50%}
+.ust h1{font-size:clamp(36px,5.6vw,60px);font-weight:900;margin:16px 0 14px;text-wrap:balance}
+.ust h1 b{font-weight:900;background:linear-gradient(transparent 62%,var(--sari) 62%,var(--sari) 92%,transparent 92%)}
+.ust p{margin:0;color:var(--soft);max-width:56ch;font-size:17px}
+.sayac{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.sayac div{display:flex;align-items:baseline;gap:6px;height:44px;padding:0 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font:900 22px Montserrat,sans-serif;align-items:center}
+.sayac span{font:500 14px Inter,sans-serif;color:var(--soft)}
+.yelpaze{position:relative;height:clamp(220px,26vw,300px)}
+.yelpaze img{position:absolute;width:clamp(96px,11vw,132px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:var(--golge);background:var(--resim)}
+main.wrap{padding-top:24px;padding-bottom:64px}
+.filtre{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--golge);display:grid;gap:12px;margin-bottom:22px}
+.satir1{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ara{flex:1 1 260px;height:48px;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:0 16px 0 44px;font-size:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%236E6656' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:16px 50%}
+.ara:focus{outline:3px solid var(--sari);outline-offset:1px;background-color:#fff}
+.grup{display:flex;gap:10px;align-items:center}
+.grup>b{flex:none;width:72px;font:700 13px Montserrat,sans-serif;color:var(--soft)}
+.cipler{display:flex;flex-wrap:wrap;gap:6px}
+.cip{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;font-weight:500;white-space:nowrap}
+.cip:hover{border-color:#CFC4AE}
+.cip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cip.yildiz[aria-pressed=true]{background:var(--sari);color:var(--koyu);border-color:var(--sari)}
+.cip small{opacity:.6;margin-left:5px;font-size:12px}
+select{height:44px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:14px}
+.bilgi{color:var(--soft);font-size:14px;margin:0 0 14px}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
+.kart{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;box-shadow:var(--golge);transition:transform .18s,box-shadow .18s}
+.kart:hover{transform:translateY(-4px);box-shadow:0 0 0 2px var(--sari),var(--golge)}
+.kart .resim{aspect-ratio:1/1;background:radial-gradient(circle at 50% 40%,#fff 0,var(--resim) 70%);position:relative;overflow:hidden}
+.kart img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transform:scale(1.08)}
+.kart .yz{position:absolute;top:10px;left:10px;background:var(--sari);color:var(--koyu);font:800 11px Montserrat;padding:4px 8px;border-radius:999px}
+.kart .alt{padding:12px 14px 14px}
+.kart h3{font-size:17px;font-weight:800}
+.kart .un{font-size:13px;color:var(--soft);margin:2px 0 8px;line-height:1.3}
+.etiket{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;margin:0 4px 4px 0;background:var(--bg);border:1px solid var(--line)}
+.esyalar{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
+.esya{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--golge)}
+.esya.isik{box-shadow:0 0 0 3px var(--sari),var(--golge)}
+.eb{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.rozet{grid-row:span 2;width:48px;height:48px}
+.esya h3{font-size:17px;font-weight:800}
+.alt2{font-size:13px;color:var(--soft)}
+.altin{grid-row:span 2;align-self:start;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:999px;background:var(--sari2);font:800 14px Montserrat;white-space:nowrap}
+.altin::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--sari);box-shadow:inset -2px -2px 0 #C79A00}
+.oz{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.oz li{background:var(--bg);border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.3;color:var(--soft)}
+.oz li b{display:block;font:800 15px Montserrat,sans-serif;color:var(--ink)}
+.pas{font-size:14px;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--sari2);line-height:1.5}
+.pas b{font-weight:700}
+.tarif{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--soft)}
+.tarif button{border:1px dashed #CFC4AE;background:none;border-radius:999px;padding:4px 10px;color:var(--ink);cursor:pointer;font-size:13px}
+.tarif button:hover{background:var(--sari2);border-color:var(--sari)}
+.bos{padding:40px 0;color:var(--soft)}
+.ne{margin:12px 0 0;font-size:14px;line-height:1.45;padding-left:10px;border-left:3px solid var(--sari)}
+.alt2 span[lang]{font-style:italic}
+dialog{border:0;padding:0;border-radius:24px;max-width:min(900px,94vw);width:100%;background:var(--card);color:var(--ink);max-height:92vh;box-shadow:0 30px 80px -20px rgba(23,21,15,.45)}
+dialog::backdrop{background:rgba(23,21,15,.35);backdrop-filter:blur(4px)}
+.dty{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.dty .sol{background:radial-gradient(circle at 50% 30%,#FFF6D6 0,var(--kemik) 75%);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:40px 24px;gap:16px}
+.dty .sol img{width:200px;max-width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:50%;border:5px solid #fff;box-shadow:var(--golge)}
+.dty .sag{padding:28px 30px 30px;overflow:auto;max-height:92vh}
+.dty h2{font-size:clamp(30px,4vw,44px);font-weight:900}
+.dty .unv{font:700 16px Montserrat;color:var(--soft);margin:6px 0 16px}
+.soz{font-size:17px;font-style:italic;background:var(--sari2);border-radius:14px;padding:12px 16px;margin:0 0 18px}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 6px}
+.dl div{background:var(--bg);border-radius:12px;padding:9px 12px}
+.dl dt{font-size:12px;color:var(--soft)}
+.dl dd{margin:0;font-weight:600;font-size:15px}
+.dty h4{font:800 15px Montserrat;margin:18px 0 8px}
+.dty p.ozet{font-size:15px;margin:0;color:#3A352A}
+.kapat{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font:800 20px Montserrat;cursor:pointer;z-index:2}
+.dty a{text-decoration-color:var(--sari);text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}
+#hakkinda{padding-top:24px;padding-bottom:64px}
+.kanal-kart{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--golge)}
+.afis{width:100%;height:auto;display:block;background:var(--resim)}
+.kanal{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 20px;align-items:center;padding:0 28px;margin-top:-44px}
+.kanal img{width:112px;height:112px;border-radius:50%;border:6px solid #fff;box-shadow:var(--golge);display:block}
+.kanal h2{font-size:clamp(26px,3.6vw,38px);font-weight:900;margin-top:44px;letter-spacing:.06em}
+.kanal .kad{color:var(--soft);margin-top:4px}
+.kanal .yt{margin-top:44px}
+.hk{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;padding:24px 28px 30px}
+.hk p{margin:0 0 12px;max-width:62ch;font-size:17px}
+.hk h3{font-size:18px;font-weight:800;margin:0 0 12px}
+.baglanti{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.baglanti a{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg);text-decoration:none;font-weight:700;min-height:60px}
+.baglanti a:hover{border-color:var(--sari);background:var(--sari2)}
+.baglanti small{display:block;font-weight:400;color:var(--soft)}
+.baglanti .ik{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+footer{color:var(--soft);font-size:13px;padding-top:28px;padding-bottom:40px;border-top:1px solid var(--line)}
+footer .wm{height:18px;margin-bottom:12px}
+@media(max-width:860px){.ust .wrap{grid-template-columns:1fr}.yelpaze{height:auto;display:flex;flex-wrap:nowrap;justify-content:flex-start;padding-left:14px;overflow:hidden}.yelpaze img{position:static;width:54px;margin-left:-14px;border-width:3px;transform:none!important}.hk{grid-template-columns:1fr}}
+@media(max-width:720px){.bar .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:10px}.yt.ust-yt{margin-left:auto}.sekme{order:3;margin-left:0;width:100%}.sekme a{flex:1;justify-content:center;padding:0 10px}html{scroll-padding-top:190px}}
+@media(max-width:600px){.wm{height:19px}.uzun{display:none}.kisa{display:inline}.yt{height:40px;padding:0 14px}.izgara{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kart .alt{padding:10px 11px 12px}.kart h3{font-size:15px}.grup{flex-direction:column;align-items:stretch;gap:6px}.grup>b{width:auto}.grup .cipler{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.filtre{padding:12px;border-radius:16px}.esyalar{grid-template-columns:1fr}.dty{grid-template-columns:1fr}.dty .sol{padding:28px 20px 8px}.dty .sol img{width:150px}.dty .sag{max-height:none;padding:16px 20px 24px}dialog{max-height:94vh;overflow:auto}.kanal{grid-template-columns:auto minmax(0,1fr);padding:0 18px;margin-top:-30px}.kanal img{width:80px;height:80px;border-width:4px}.kanal h2{margin-top:30px}.kanal .yt{grid-column:1/-1;margin-top:0;justify-self:start}.hk{padding:18px 18px 24px}}
+@media(prefers-reduced-motion:reduce){.kart,.yt{transition:none}.kart:hover,.yt:hover{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <g id="lG"><path d="M 78 11 H 33 L 11 33 V 67 L 33 89 H 67 L 89 67 V 52 H 52" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="miter"/></g>
+ <g id="lA"><path fill="currentColor" fill-rule="evenodd" d="M0 100 L37.5 0 H62.5 L100 100 H76.5 L67.5 76 H32.5 L23.5 100 Z M39.25 58 L50 29.33 L60.75 58 Z"/></g>
+ <g id="lN"><path fill="currentColor" d="M0 0 H26 L78 70.27 V0 H100 V100 H74 L22 29.73 V100 H0 Z"/></g>
+ <g id="lR"><rect x="0" y="0" width="22" height="100" fill="currentColor"/><path d="M 11 11 H 60 L 80 31 V 38 L 62 56 H 11" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="miter"/><path d="M36 62 H64 L96.5 100 H68.5 Z" fill="currentColor"/></g>
+ <g id="logo"><use href="#lG" x="0"/><use href="#lA" x="140"/><use href="#lN" x="282"/><use href="#lG" x="428" style="color:#F4C61B"/><use href="#lR" x="574"/><use href="#lA" x="704.5"/></g>
+ <g id="ytik"><rect width="22" height="16" rx="4" fill="#FF0033"/><path d="M9 4.5v7l6-3.5z" fill="#fff"/></g>
+</defs></svg>
+
+<nav class="bar" aria-label="Ana menü"><div class="wrap">
+ <a class="marka" href="#kahramanlar" aria-label="GANGRA rehber, kahramanlar"><svg class="wm" viewBox="-6 -6 817 112" role="img" aria-label="GANGRA"><use href="#logo"/></svg></a>
+ <div class="sekme">
+  <a href="#kahramanlar" id="tK">Kahramanlar</a>
+  <a href="#esyalar" id="tE">Eşyalar</a>
+  <a href="#hakkinda" id="tH">Kanal</a>
+ </div>
+ <a class="yt ust-yt" href="https://www.youtube.com/@GANGRAYT"><svg viewBox="0 0 22 16" aria-hidden="true"><use href="#ytik"/></svg><span class="uzun">Kanala abone ol</span><span class="kisa">YouTube</span></a>
+</div></nav>
+
+<header class="ust" id="ustBant"><div class="wrap">
+ <div>
+  <span class="rozetc"><img src="profil.webp" alt="" width="24" height="24">GANGRA YT · Türkçe rehber</span>
+  <h1>Honor of Kings <b>rehberi</b></h1>
+  <p>Bütün kahramanlar ve mağazadaki eşyalar, Türkçe ve tek yerde. Bir kahramana dokun; sınıfı, koridoru, yetenekleri, kostümleri ve hikâyesi açılsın.</p>
+  <div class="sayac"><div id="sK">113 <span>kahraman</span></div><div id="sE">132 <span>eşya</span></div></div>
+ </div>
+ <div class="yelpaze" id="yelpaze" aria-hidden="true"></div>
+</div></header>
+
+<main class="wrap" id="anaKap">
+ <div class="filtre" id="filtre"></div>
+ <div id="ana"><p class="bos" id="yuk">Veri yükleniyor…</p></div>
+</main>
+
+<section class="wrap" id="hakkinda" hidden aria-labelledby="hkB">
+ <div class="kanal-kart">
+  <img class="afis" src="banner.webp" alt="GANGRA YT kanal afişi: ortada GANGRA yazısı, iki yanda Honor of Kings kahramanları" width="1800" height="570">
+  <div class="kanal">
+   <img src="profil.webp" alt="GANGRA simgesi" width="112" height="112">
+   <div><h2 id="hkB">GANGRA YT</h2><div class="kad">@GANGRAYT · Türkçe Honor of Kings kanalı</div></div>
+   <a class="yt" href="https://www.youtube.com/@GANGRAYT"><svg viewBox="0 0 22 16" aria-hidden="true"><use href="#ytik"/></svg>Abone ol</a>
+  </div>
+  <div class="hk">
+   <div>
+    <p>GANGRA YT, Honor of Kings'i Türkçe anlatan bir YouTube kanalı. Amaç, oyunu Türkçe takip edenlere düzgün ve anlaşılır içerik sunmak.</p>
+    <p>Bu rehber kanalın yanında duran bir başvuru sayfası: bir videoda geçen kahramana ya da eşyaya buradan bakabilirsin.</p>
+    <p>Bir önerin ya da düzeltmen varsa kanaldaki videolara yorum olarak yazabilirsin.</p>
+   </div>
+   <div>
+    <h3>Bağlantılar</h3>
+    <ul class="baglanti" id="baglanti"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<dialog id="dlg" aria-label="Kahraman ayrıntısı"></dialog>
+
+<footer class="wrap">
+ <svg class="wm" viewBox="-6 -6 817 112" role="img" aria-label="GANGRA"><use href="#logo"/></svg>
+ <div>Kahraman bilgileri ve görseller Honor of Kings'in resmî sitesinden (<a href="https://world.honorofkings.com/ipworld/en/champion.html">world.honorofkings.com</a>), koridor, uzmanlık ve yetenek adları ile eşyalar topluluk wiki'sinden (<a href="https://honor-of-kings.fandom.com/wiki/Items">honor-of-kings.fandom.com</a>, CC BY-SA) alındı; <span id="tarih"></span>. Kahramanların hikâyesi, sözü, kimliği ve kostüm adları resmî sitenin Türkçe metnidir. Eşyaların Türkçe adları ve açıklamaları wiki'deki İngilizce metinden çevrildi; oyundaki Türkçe adlar farklı olabilir, bu yüzden İngilizce adı da yazılıdır. Değerler yamalarla değişebilir, oyunda doğrulayın. Görseller oyunun yapımcısına aittir. Bu site oyunun yapımcısıyla bağlantılı olmayan bir hayran yapımıdır.</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SINIFLAR=['Nişancı','Büyücü','Suikastçı','Dövüşçü','Tank','Destek'];
+const KORIDOR=['Kasma','Orta','Çatışma','Orman','Gezici'];
+const KATLAR=['Fiziksel','Büyü','Savunma','Ayakkabı','Orman','Gezici'];
+const SEV={1:'Başlangıç',2:'Ara',3:'İleri',4:'Büyülü'};
+const RENK={Fiziksel:'#E0663F',Büyü:'#6E6BE8',Savunma:'#3F9A6B',Ayakkabı:'#C9942E',Orman:'#2F9A93',Gezici:'#D45C9E'};
+let V=null;
+const d={ara:'',sinif:null,kor:null,benim:false,kat:null,sev:null,sira:'kat',en:false};
+try{Object.assign(d,JSON.parse(localStorage.getItem('hok-filtre')||'{}'));d.ara=''}catch(e){}
+const sakla=()=>{try{localStorage.setItem('hok-filtre',JSON.stringify(d))}catch(e){}};
+const gorunum=()=>location.hash==='#hakkinda'?'h':location.hash==='#esyalar'?'e':'k';
+// Yeni bir sosyal medya hesabı açılınca bu listeye bir satır eklenir.
+const BAGLANTI=[
+ {ad:'YouTube',kim:'@GANGRAYT',url:'https://www.youtube.com/@GANGRAYT',renk:'#FF0033',ikon:'<svg viewBox="0 0 22 16" width="20" height="15"><path d="M8 3.5v9l7.5-4.5z" fill="#fff"/></svg>'},
+];
+
+function rozet(kat,sev){
+ const r=RENK[kat]||'#888';
+ return `<svg class="rozet" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="14" fill="${r}"/><rect x="2" y="2" width="44" height="22" rx="14" fill="#fff" opacity=".18"/><path d="M24 12 34 18v12l-10 6-10-6V18z" fill="#fff" opacity=".92"/>${Array.from({length:sev},(_,i)=>`<circle cx="${24+(i-(sev-1)/2)*6}" cy="24" r="2.2" fill="${r}"/>`).join('')}</svg>`;
+}
+function cipler(ad,liste,secili,say){
+ return `<div class="cipler" role="group" aria-label="${ad}">${liste.map(x=>`<button class="cip" data-f="${ad}" data-v="${esc(x)}" aria-pressed="${secili===x}">${esc(SEV[x]||x)}${say?`<small>${say(x)}</small>`:''}</button>`).join('')}</div>`;
+}
+function filtreCiz(){
+ const f=$('#filtre');
+ if(gorunum()==='k'){
+  f.innerHTML=`<div class="satir1"><input class="ara" id="ara" type="search" placeholder="Kahraman ara: ad, unvan, bölge, yetenek…" value="${esc(d.ara)}" aria-label="Kahraman ara">
+  <button class="cip yildiz" data-f="benim" aria-pressed="${d.benim}">★ Kanalda oynananlar</button></div>
+  <div class="grup"><b>Sınıf</b>${cipler('sinif',SINIFLAR,d.sinif,x=>V.kahraman.filter(h=>h.sinif.includes(x)).length)}</div>
+  <div class="grup"><b>Koridor</b>${cipler('kor',KORIDOR,d.kor)}</div>`;
+ }else{
+  f.innerHTML=`<div class="satir1"><input class="ara" id="ara" type="search" placeholder="Eşya ara: Türkçe ya da İngilizce ad, özellik…" value="${esc(d.ara)}" aria-label="Eşya ara">
+  <select id="sira" aria-label="Sırala"><option value="kat">Kategoriye göre</option><option value="ucuz">Ucuzdan pahalıya</option><option value="pahali">Pahalıdan ucuza</option><option value="ad">Ada göre</option></select>
+  <button class="cip" data-f="en" aria-pressed="${d.en}">İngilizce asıl metin</button></div>
+  <div class="grup"><b>Kategori</b>${cipler('kat',KATLAR,d.kat,x=>V.esya.filter(e=>e.kat===x).length)}</div>
+  <div class="grup"><b>Seviye</b>${cipler('sev',[1,2,3,4],d.sev)}</div>`;
+  $('#sira').value=d.sira;
+ }
+}
+function kahramanCiz(){
+ const q=d.ara.toLocaleLowerCase('tr');
+ const L=V.kahraman.filter(h=>(!d.benim||h.benim)&&(!d.sinif||h.sinif.includes(d.sinif))&&(!d.kor||h.koridor.includes(d.kor))&&(!q||[h.ad,h.unvan,h.kimlik,h.bolge,h.yer,h.uzman,...h.yetenek].join(' ').toLocaleLowerCase('tr').includes(q)));
+ L.sort((a,b)=>(b.benim-a.benim)||a.ad.localeCompare(b.ad,'tr'));
+ $('#ana').innerHTML=`<p class="bilgi">${L.length} kahraman${d.benim?' · kanalda oynanan sekiz kahraman':''}</p>`+(L.length?`<div class="izgara">${L.map(h=>`
+ <button class="kart" data-no="${esc(h.no)}" aria-label="${esc(h.ad)}, ${esc(h.unvan)}">
+  <div class="resim">${h.ikon?`<img src="${esc(h.ikon)}" alt="" loading="lazy" width="176" height="188">`:''}${h.benim?'<span class="yz">★ Kanalda</span>':''}</div>
+  <div class="alt"><h3>${esc(h.ad)}</h3><div class="un">${esc(h.unvan)}</div>${h.sinif.map(s=>`<span class="etiket">${esc(s)}</span>`).join('')}</div>
+ </button>`).join('')}</div>`:'<p class="bos">Bu süzgeçlerle kahraman yok.</p>');
+}
+function ozSatir(x){
+ const m=x.match(/^([+\-]?\s*%?[\d.,]+%?)\s+(.+)$/);
+ return m?`<li><b>${esc(m[1].replace(/\s+/g,''))}</b>${esc(m[2])}</li>`:`<li>${esc(x)}</li>`;
+}
+function pasSatir(x){
+ const m=x.match(/^([^:]{3,48}):\s*(.+)$/);
+ return `<div class="pas">${m?`<b>${esc(m[1])}:</b> ${esc(m[2])}`:esc(x)}</div>`;
+}
+function esyaCiz(isik){
+ const q=d.ara.toLocaleLowerCase('tr');
+ const L=V.esya.filter(e=>(!d.kat||e.kat===d.kat)&&(!d.sev||e.sev===+d.sev)&&(!q||[e.ad,e.ad_tr,e.ne,...e.ozellik,...e.pasif,...e.ozellik_en,...e.pasif_en].join(' ').toLocaleLowerCase('tr').includes(q)));
+ const s={kat:(a,b)=>KATLAR.indexOf(a.kat)-KATLAR.indexOf(b.kat)||a.sev-b.sev||(a.fiyat??0)-(b.fiyat??0),ucuz:(a,b)=>(a.fiyat??1e9)-(b.fiyat??1e9),pahali:(a,b)=>(b.fiyat??-1)-(a.fiyat??-1),ad:(a,b)=>(a.ad_tr||a.ad).localeCompare(b.ad_tr||b.ad,'tr')}[d.sira]||(()=>0);
+ L.sort(s);
+ const ids=new Map(V.esya.map(e=>[e.ad,e.ad_tr||e.ad]));
+ $('#ana').innerHTML=`<p class="bilgi">${L.length} eşya · fiyatlar altın cinsinden</p>`+(L.length?`<div class="esyalar">${L.map(e=>{const oz=d.en?e.ozellik_en:e.ozellik,pa=d.en?e.pasif_en:e.pasif;return `
+ <article class="esya${isik===e.ad?' isik':''}" id="esya-${esc(e.ad.replace(/[^A-Za-z0-9]+/g,'-'))}">
+  <div class="eb">${rozet(e.kat,Math.min(e.sev,3)||1)}<h3>${esc(e.ad_tr||e.ad)}</h3><span class="altin">${e.fiyat??'—'}</span><div class="alt2"><span lang="en">${esc(e.ad)}</span> · ${esc(e.kat)} · ${esc(SEV[e.sev]||'')}</div></div>
+  ${e.ne?`<p class="ne">${esc(e.ne)}</p>`:''}
+  ${oz.length?`<ul class="oz">${oz.map(ozSatir).join('')}</ul>`:''}
+  ${pa.map(pasSatir).join('')}
+  ${!e.ozellik.length&&!e.pasif.length?'<p class="alt2">Wiki bu eşyanın özelliklerini yazmamış.</p>':''}
+  ${e.tarif.length?`<div class="tarif">Tarif:${e.tarif.map(t=>ids.has(t)?`<button data-git="${esc(t)}" title="${esc(t)}">${esc(ids.get(t))}</button>`:`<span>${esc(t)}</span>`).join('')}</div>`:''}
+ </article>`}).join('')}</div>`:'<p class="bos">Bu süzgeçlerle eşya yok.</p>');
+ if(isik){const el=document.getElementById('esya-'+isik.replace(/[^A-Za-z0-9]+/g,'-'));el&&el.scrollIntoView({block:'center'})}
+}
+function detay(no){
+ const h=V.kahraman.find(x=>x.no===no);if(!h)return;
+ const kutu=(k,v)=>v?`<div><dt>${k}</dt><dd>${v}</dd></div>`:'';
+ $('#dlg').innerHTML=`<button class="kapat" id="kapat" aria-label="Kapat">✕</button><div class="dty">
+  <div class="sol">${h.ikon?`<img src="${esc(h.ikon)}" alt="${esc(h.ad)}">`:''}<div>${h.sinif.map(s=>`<span class="etiket">${esc(s)}</span>`).join('')}</div></div>
+  <div class="sag">
+   <h2>${esc(h.ad)}</h2><div class="unv">${esc(h.unvan)}</div>
+   ${h.soz?`<p class="soz">“${esc(h.soz)}”</p>`:''}
+   <dl class="dl">
+    ${kutu('Koridor',esc(h.koridor.join(', ')))}
+    ${kutu('Uzmanlık',esc(h.uzman))}
+    ${kutu('Bölge',esc([h.bolge,h.yer].filter(x=>x&&x!=='—').join(' · ')))}
+    ${kutu('Kimlik',esc(h.kimlik))}
+    ${kutu('Tür',esc(h.tur))}
+    ${kutu('Boy',h.boy?esc(h.boy)+' cm':'')}
+   </dl>
+   ${h.yetenek.length?`<h4>Yetenekler</h4><div>${h.yetenek.map(y=>`<span class="etiket">${esc(y)}</span>`).join('')}</div>`:''}
+   ${h.kostum.length?`<h4>Kostümler</h4><div>${h.kostum.map(y=>`<span class="etiket">${esc(y)}</span>`).join('')}</div>`:''}
+   ${h.ozet?`<h4>Hikâye</h4><p class="ozet">${esc(h.ozet)}</p>`:''}
+   <h4>Kaynaklar</h4><p class="ozet"><a href="https://world.honorofkings.com/zlkdatasys/ip/hero/en/${esc(h.no)}.html">Resmî sayfa</a>${h.fandom?` · <a href="https://honor-of-kings.fandom.com/wiki/${esc(encodeURIComponent(h.fandom.replace(/ /g,'_')))}">Fandom</a>`:''}</p>
+  </div></div>`;
+ const dl=$('#dlg');dl.showModal?dl.showModal():dl.setAttribute('open','');
+ $('#kapat').onclick=()=>dl.close();
+}
+function yelpaze(){
+ const B=V.kahraman.filter(h=>h.benim&&h.ikon);
+ const P=[[6,8],[30,0],[54,10],[76,2],[14,52],[38,44],[62,54],[84,46]];
+ $('#yelpaze').innerHTML=B.slice(0,8).map((h,i)=>`<img src="${esc(h.ikon)}" alt="" style="left:${P[i][0]}%;top:${P[i][1]}%;transform:translateX(-${P[i][0]}%) rotate(${(i%2?4:-4)}deg)">`).join('');
+}
+function ciz(){
+ const g=gorunum();
+ for(const[id,v]of[['#tK','k'],['#tE','e'],['#tH','h']]){const a=$(id);g===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+ const h=g==='h';$('#hakkinda').hidden=!h;$('#anaKap').hidden=h;$('#ustBant').hidden=h;
+ if(h){$('#baglanti').innerHTML=BAGLANTI.map(b=>`<li><a href="${esc(b.url)}"><span class="ik" style="background:${esc(b.renk)}">${b.ikon}</span><span>${esc(b.ad)}<small>${esc(b.kim)}</small></span></a></li>`).join('');scrollTo(0,0);return}
+ filtreCiz();
+ g==='k'?kahramanCiz():esyaCiz();
+}
+$('#filtre').addEventListener('click',ev=>{
+ const b=ev.target.closest('.cip');if(!b)return;
+ const f=b.dataset.f;
+ if(f==='benim')d.benim=!d.benim;else if(f==='en')d.en=!d.en;else{const v=f==='sev'?+b.dataset.v:b.dataset.v;d[f]=d[f]===v?null:v}
+ sakla();ciz();
+});
+$('#filtre').addEventListener('input',ev=>{if(ev.target.id==='ara'){d.ara=ev.target.value;gorunum()==='k'?kahramanCiz():esyaCiz()}});
+$('#filtre').addEventListener('change',ev=>{if(ev.target.id==='sira'){d.sira=ev.target.value;sakla();esyaCiz()}});
+$('#ana').addEventListener('click',ev=>{
+ const k=ev.target.closest('.kart');if(k){detay(k.dataset.no);return}
+ const g=ev.target.closest('[data-git]');if(g){d.kat=null;d.sev=null;d.ara='';filtreCiz();esyaCiz(g.dataset.git)}
+});
+$('#dlg').addEventListener('click',ev=>{if(ev.target===$('#dlg'))$('#dlg').close()});
+addEventListener('hashchange',()=>{d.ara='';ciz()});
+fetch('veri.json').then(r=>r.json()).then(j=>{
+ V=j;$('#sK').firstChild.textContent=j.kahraman.length+' ';$('#sE').firstChild.textContent=j.esya.length+' ';
+ const [y,m,g]=j.tarih.split('-');$('#tarih').textContent=`veriler ${+g}.${+m}.${y} tarihinde çekildi`;
+ yelpaze();ciz();
+}).catch(()=>{$('#yuk').textContent='Veri yüklenemedi. Sayfayı yenileyin.'});
+}
+</script>
+</body>
+</html>

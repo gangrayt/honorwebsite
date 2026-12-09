@@ -1,1 +1,25 @@
-# honorwebsite
+# Honor of Kings rehberi
+
+GANGRA YT ([youtube.com/@GANGRAYT](https://www.youtube.com/@GANGRAYT)) kanalının Türkçe başvuru sayfası.
+
+Honor of Kings için Türkçe kahraman ve eşya rehberi: 113 kahraman (sınıf, koridor, bölge, yetenek adları, kostümler, hikâye) ve 132 eşya (fiyat, Türkçe özellik ve pasif açıklamaları, tarif). Tek sayfalık statik site; GitHub Pages ile yayınlanır.
+
+## Dosyalar
+| Yol | İçerik |
+|---|---|
+| `index.html` | Sayfa (arama, süzgeçler, kahraman ayrıntısı) |
+| `veri.json` | Kahraman ve eşya verisi |
+| `ikon/` | Kahraman portreleri (176 piksel, WebP) |
+| `banner.webp`, `profil.webp` | Kanalın afişi ve simgesi (kanalın kendi görsellerinden) |
+| `araclar/cek.py` | Veriyi kaynaklardan çeker |
+| `araclar/cevir.py` | Eşya özelliklerini ve pasiflerini Türkçeye çevirir |
+
+## Bağlantı eklemek
+"Kanal hakkında" bölümündeki bağlantılar `index.html` içindeki `BAGLANTI` listesinden gelir. Yeni bir sosyal medya hesabı için bu listeye bir satır eklenir.
+
+## Kaynaklar
+- Kahraman bilgileri ve görseller: Honor of Kings'in resmî sitesi, [world.honorofkings.com](https://world.honorofkings.com/ipworld/en/champion.html). Görseller oyunun yapımcısına (TiMi / Level Infinite) aittir.
+- Koridor, uzmanlık, yetenek adları ve eşyalar: [Honor of Kings Fandom wiki](https://honor-of-kings.fandom.com/), CC BY-SA lisanslı. Eşya metinleri bu wiki'den çevrildi.
+- Veriler 2026-12-08'de çekildi. Wiki'deki değerler yamalarla eskiyebilir.
+
+Bu site oyunun yapımcısıyla bağlantılı değildir; hayran yapımıdır.
