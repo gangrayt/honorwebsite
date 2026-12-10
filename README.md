@@ -2,7 +2,7 @@
 
 GANGRA YOUTUBE ([YouTube](https://www.youtube.com/@GANGRAYOUTUBE), [Instagram](https://www.instagram.com/gangrayoutube/), [TikTok](https://www.tiktok.com/@gangrayoutube)) kanalının Türkçe başvuru sayfası.
 
-Honor of Kings için Türkçe kahraman ve eşya rehberi: 113 kahraman (sınıf, koridor, bölge, yetenek adları, kostümler, hikâye) ve 132 eşya (fiyat, Türkçe özellik ve pasif açıklamaları, tarif). Tek sayfalık statik site; GitHub Pages ile yayınlanır.
+Honor of Kings için Türkçe kahraman ve eşya rehberi: 113 kahraman (sınıf, koridor, bölge, yetenek adları, kostümler, hikâye) ve 132 eşya (fiyat, Türkçe özellik ve pasif açıklamaları, tarif). Sayaçlar sayfasında kahramanların güçlü ve zayıf olduğu kahramanlar, sınıfa göre eşya önerileri ve karşı eşyalar. Tek sayfalık statik site; GitHub Pages ile yayınlanır.
 
 ## Dosyalar
 | Yol | İçerik |
@@ -15,6 +15,7 @@ Honor of Kings için Türkçe kahraman ve eşya rehberi: 113 kahraman (sınıf, 
 | `araclar/cek.py` | Veriyi kaynaklardan çeker |
 | `araclar/cevir.py` | Eşya özelliklerini ve pasiflerini Türkçeye çevirir |
 | `araclar/cek_tr.py`, `kahraman_tr.py`, `esya_tr.py` | Resmî Türkçe kahraman metinleri, eşya Türkçe adları ve açıklamaları |
+| `araclar/sayac.py` | Wiki'deki kahraman sayaçlarını `veri.json`'a ekler |
 | `araclar/ekran.js` | Ekran görüntüsüyle görünüm denetimi |
 | `NOTLAR.md` | Veri alanları, betiklerin sırası ve kararlar |
 

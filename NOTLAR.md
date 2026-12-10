@@ -19,6 +19,8 @@ Bu dosya sitenin nasıl kurulduğunu, verinin nereden geldiğini ve alınan kara
 - `Infobox item`: `class`, `level`, `effect` (özellik ve pasif), `price`, `recipe`. 2026-12-08'de 132 eşya vardı.
 - Eşya kategorileri: `Physical items`, `Magical items`, `Defense items`, `Movement items`, `Jungling items`, `Roaming items`.
 - Seviye kategorileri: `Novice`, `Intermediate`, `Advanced`, `Enchanted items`.
+- Sayaçlar: kahraman sayfasındaki "Partners and Counters" bölümü (`Best Partner`, `Strong Against`, `Weak Against` galerileri). 2026-12-10'da yalnız 20 kahramanda dolu; ters yönler sayılınca 69 kahramanda en az bir bilgi çıkıyor. Bazı bağlantılar eski adları kullanıyor (Prince of Lanling → Gao Changgong, Princess Frost → Wang Zhaojun); `sayac.py` içindeki `ESKI` sözlüğü.
+- Kahraman sayfalarında eşya dizilimi yok. Resmî kamp API'si (`api-camp.honorofkings.com`) giriş istiyor ("Wrong credential"); tier list siteleri birbirini tutmuyor.
 - Metin CC BY-SA lisanslı; kaynak gösterilir. Küçük bir topluluk, bazı değerler hatalı ya da eski olabilir. Örneğin Doomsday için "+40% Physical Attack" yazıyor. Kaynaktaki haliyle bırakıldı.
 
 ### camp.honorofkings.com
@@ -31,6 +33,7 @@ Bu dosya sitenin nasıl kurulduğunu, verinin nereden geldiğini ve alınan kara
 3. `python3 araclar/cek_tr.py veri/tr.json` → resmî Türkçe kahraman listesi ve ayrıntıları.
 4. `python3 araclar/kahraman_tr.py veri.json veri/tr.json` → Türkçe hikâye, söz, kimlik, yer, tür, bölge ve kostümleri ekler. Fandom uzmanlıklarını çevirir (`UZ` sözlüğü).
 5. `python3 araclar/esya_tr.py veri.json` → eşya Türkçe adı (`ad_tr`, `AD` sözlüğü) ve "ne işe yarar" cümlesi (`ne`).
+6. `python3 araclar/sayac.py veri.json` → wiki'deki sayaçlar (`sayac`).
 
 Sıra önemli: 4 ve 5, 2'nin çıktısı üzerinde çalışır.
 
@@ -46,6 +49,8 @@ Sıra önemli: 4 ve 5, 2'nin çıktısı üzerinde çalışır.
 - Sosyal bağlantılar `index.html` içindeki `BAGLANTI` listesinden gelir. Kanalın adı GANGRA YOUTUBE; hesaplar: YouTube `@GANGRAYOUTUBE`, Instagram ve TikTok `@gangrayoutube`. Eski `@GANGRAYT` adresi kullanılmaz.
 - Her kahramanın kendi adresi var: `#kahraman/<ad>`. Ad küçük harfe çevrilir, harf ve rakam dışındaki her şey `-` olur (ör. `#kahraman/luban-no-7`, `#kahraman/ao-yin`). Video açıklamalarına bu bağlantı konur. Ayrıntı penceresindeki "Bağlantıyı kopyala" düğmesi bunu verir.
 - Ayrıntı penceresinde önceki/sonraki (düğme ya da ← →) ızgarada görünen sırayı izler; kahraman süzgeçte yoksa bütün listeyi. `/` tuşu aramaya gider.
+- Sayaçlar sayfası (`#sayaclar`, kahraman için `#sayac/<ad>`): güçlü olduğu, zayıf olduğu, iyi anlaştığı; sınıfa göre genel eşya dizilimi (`DIZILIM`), rakipteyse alınabilecek eşyalar (`KARSI`, gerekçeler yalnız verideki değerlere dayanır), kanalda oynananlar için kanal dizilimi (`KANAL`, şimdilik boş, "yakında" yazar). Hepsi `index.html` içinde. Dizilim kahramanın ilk sınıfına göre; Flowborn "Her sınıf" olduğu için ona örnek sınıflar gösterilir.
+- Kanal dizilimi eklemek: `KANAL` içine `'Arli':{dizilim:['Boots of Dexterity',...],not:'...'}`. Eşya adları İngilizce (`esya[].ad`).
 - Paylaşım önizlemesi `og.jpg` (1200×630, afişin ortasından kırpıldı). Site adresi değişirse `index.html` başındaki `og:` ve `canonical` adresleri de değişmeli.
 
 ## Sayfayı denetlemek
@@ -58,4 +63,5 @@ Sıra önemli: 4 ve 5, 2'nin çıktısı üzerinde çalışır.
 - 2026-12-09: Resmî Türkçe kahraman hikâyeleri ve sözleri, eşyaların Türkçe adları ve "ne işe yarar" satırları.
 - 2026-12-09: Site `gangrayt/honorwebsite` deposuna taşındı. Yayın: GitHub Pages, `main` dalı, kök klasör.
 - 2026-12-10: Kanal adı ve adresi GANGRA YOUTUBE / `@GANGRAYOUTUBE` olarak düzeltildi; Instagram ve TikTok bağlantıları eklendi. Kahraman bağlantıları (`#kahraman/<ad>`), ayrıntıda önceki/sonraki ve bağlantı kopyalama, `/` ile arama, paylaşım önizlemesi (açıklama, `og:` etiketleri, `og.jpg`).
+- 2026-12-10: Sayaçlar sayfası: wiki sayaçları (`araclar/sayac.py`), sınıfa göre eşya dizilimi, karşı eşyalar, kanal dizilimi alanı. Telefonda dört sekme sığsın diye sekmeler içerik genişliğine göre paylaşılıyor.
 - Not: Claude uygulamasının tarayıcı paneli gizliyken dialog `close` olayı gecikiyor; davranış denetimi görünür bir tarayıcıda (Playwright) yapılmalı.

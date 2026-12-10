@@ -130,6 +130,59 @@ dialog::backdrop{background:rgba(23,21,15,.35);backdrop-filter:blur(4px)}
 .paylas:hover{border-color:var(--sari);background:var(--sari2)}
 .kapat{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font:800 20px Montserrat;cursor:pointer;z-index:2}
 .dty a{text-decoration-color:var(--sari);text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}
+#sayacKap{padding-top:clamp(24px,4vw,44px);padding-bottom:64px}
+.sbas h1{font-size:clamp(32px,4.6vw,50px);font-weight:900;text-wrap:balance}
+.sbas h1 b{font-weight:900;background:linear-gradient(transparent 62%,var(--sari) 62%,var(--sari) 92%,transparent 92%)}
+.sbas p{color:var(--soft);margin:12px 0 22px;max-width:62ch;font-size:17px}
+.sduzen{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}
+.secici{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:var(--golge)}
+.secici .ara{width:100%;height:44px}
+.sliste{max-height:calc(100vh - 230px);overflow:auto;display:grid;gap:2px;margin-top:10px;padding-right:2px}
+.sk{position:relative;display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:12px;text-decoration:none;font-weight:600;font-size:14px}
+.sk img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 30%;background:var(--resim);flex:none}
+.sk:hover{background:var(--bg)}
+.sk[aria-current]{background:var(--ink);color:#fff}
+.sk i,.sacik i{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--sari);flex:none}
+.sacik{display:flex;align-items:center;gap:8px;margin:10px 4px 2px;font-size:12px;color:var(--soft)}
+.sacik i{margin:0}
+.spanel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px);box-shadow:var(--golge);min-height:320px}
+.sust{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.sust img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:4px solid #fff;box-shadow:var(--golge);background:var(--resim)}
+.sust h2{font-size:clamp(28px,3.6vw,40px);font-weight:900}
+.sust .alt2{margin-top:4px;font-size:14px}
+.sust .dtyb{margin-left:auto}
+.dtyb{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);text-decoration:none;font:700 14px Montserrat,sans-serif;white-space:nowrap}
+.dtyb:hover{border-color:var(--sari);background:var(--sari2)}
+.suc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.kol{background:var(--bg);border-radius:16px;padding:14px;border-top:4px solid var(--r)}
+.kol h3{font-size:16px;font-weight:800}
+.kol>p{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.hcler{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hc{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 3px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;font-size:13px;font-weight:600}
+.hc:hover{border-color:var(--sari);background:var(--sari2)}
+.hc img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 30%;background:var(--resim)}
+.kol .yok{font-size:13px;color:var(--soft);margin:10px 0 0}
+.sbolum{margin-top:30px}
+.sbolum>h3{font-size:20px;font-weight:800}
+.sbolum>p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.dizi{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.dz{width:100%;height:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 10px;align-items:start;text-align:left;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.dz:hover{border-color:var(--sari);box-shadow:0 0 0 2px var(--sari)}
+.dz .rozet{width:40px;height:40px;grid-row:span 3}
+.dz b{font:800 15px Montserrat,sans-serif}
+.dz .altin{grid-row:auto;height:26px;font-size:13px}
+.dz .alt2{grid-column:2/-1}
+.dz .ne2{grid-column:2/-1;font-size:13px;line-height:1.4;margin-top:4px}
+.toplam{margin-top:10px;font-size:14px;color:var(--soft)}
+.toplam b{color:var(--ink)}
+.notlar{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.notlar li{font-size:14px;padding:10px 12px;border-radius:12px;background:var(--sari2)}
+.kanalb{margin-top:30px;border:2px dashed var(--sari);border-radius:18px;padding:16px 18px;background:#FFFCF0}
+.kanalb h3{font-size:18px;font-weight:800}
+.kanalb p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+.sbos{display:grid;place-items:center;text-align:center;min-height:280px;color:var(--soft)}
+.sbos h2{font-size:24px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.uyari{margin-top:26px;font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
 #hakkinda{padding-top:24px;padding-bottom:64px}
 .kanal-kart{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--golge)}
 .afis{width:100%;height:auto;display:block;background:var(--resim)}
@@ -148,8 +201,8 @@ dialog::backdrop{background:rgba(23,21,15,.35);backdrop-filter:blur(4px)}
 .baglanti .ik{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
 footer{color:var(--soft);font-size:13px;padding-top:28px;padding-bottom:40px;border-top:1px solid var(--line)}
 footer .wm{height:18px;margin-bottom:12px}
-@media(max-width:860px){.ust .wrap{grid-template-columns:1fr}.yelpaze{height:auto;display:flex;flex-wrap:nowrap;justify-content:flex-start;padding-left:14px;overflow:hidden}.yelpaze img{position:static;width:54px;margin-left:-14px;border-width:3px;transform:none!important}.hk{grid-template-columns:1fr}}
-@media(max-width:720px){.bar .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:10px}.yt.ust-yt{margin-left:auto}.sekme{order:3;margin-left:0;width:100%}.sekme a{flex:1;justify-content:center;padding:0 10px}html{scroll-padding-top:190px}}
+@media(max-width:860px){.ust .wrap{grid-template-columns:1fr}.yelpaze{height:auto;display:flex;flex-wrap:nowrap;justify-content:flex-start;padding-left:14px;overflow:hidden}.yelpaze img{position:static;width:54px;margin-left:-14px;border-width:3px;transform:none!important}.hk{grid-template-columns:1fr}.sduzen{grid-template-columns:1fr}.secici{position:static}.sliste{display:flex;overflow-x:auto;max-height:none;gap:4px;padding-bottom:4px;scrollbar-width:thin}.sk{flex:none;width:76px;flex-direction:column;gap:4px;font-size:12px;text-align:center;line-height:1.2;padding:6px 4px}.sk img{width:48px;height:48px}.sk i{position:absolute;top:6px;right:12px;margin:0}.suc{grid-template-columns:1fr}.sust .dtyb{margin-left:0}}
+@media(max-width:720px){.bar .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:10px}.yt.ust-yt{margin-left:auto}.sekme{order:3;margin-left:0;width:100%}.sekme a{flex:1 1 auto;justify-content:center;padding:0 8px;font-size:13px}html{scroll-padding-top:190px}}
 @media(max-width:600px){.wm{height:19px}.uzun{display:none}.kisa{display:inline}.yt{height:40px;padding:0 14px}.izgara{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kart .alt{padding:10px 11px 12px}.kart h3{font-size:15px}.grup{flex-direction:column;align-items:stretch;gap:6px}.grup>b{width:auto}.grup .cipler{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.filtre{padding:12px;border-radius:16px}.esyalar{grid-template-columns:1fr}.dty{grid-template-columns:1fr}.dty .sol{padding:70px 20px 8px}.dty .sol img{width:150px}.dty .sag{max-height:none;padding:16px 20px 24px}dialog{max-height:94vh;overflow:auto}.kanal{grid-template-columns:auto minmax(0,1fr);padding:0 18px;margin-top:-30px}.kanal img{width:80px;height:80px;border-width:4px}.kanal h2{margin-top:30px}.kanal .yt{grid-column:1/-1;margin-top:0;justify-self:start}.hk{padding:18px 18px 24px}}
 @media(prefers-reduced-motion:reduce){.kart,.yt{transition:none}.kart:hover,.yt:hover{transform:none}}
 </style>
@@ -169,6 +222,7 @@ footer .wm{height:18px;margin-bottom:12px}
  <div class="sekme">
   <a href="#kahramanlar" id="tK">Kahramanlar</a>
   <a href="#esyalar" id="tE">Eşyalar</a>
+  <a href="#sayaclar" id="tS">Sayaçlar</a>
   <a href="#hakkinda" id="tH">Kanal</a>
  </div>
  <a class="yt ust-yt" href="https://www.youtube.com/@GANGRAYOUTUBE"><svg viewBox="0 0 22 16" aria-hidden="true"><use href="#ytik"/></svg><span class="uzun">Kanala abone ol</span><span class="kisa">YouTube</span></a>
@@ -188,6 +242,21 @@ footer .wm{height:18px;margin-bottom:12px}
  <div class="filtre" id="filtre"></div>
  <div id="ana"><p class="bos" id="yuk">Veri yükleniyor…</p></div>
 </main>
+
+<section class="wrap" id="sayacKap" hidden aria-labelledby="sB">
+ <div class="sbas">
+  <h1 id="sB">Sayaçlar ve <b>eşyalar</b></h1>
+  <p>Bir kahraman seç: kime karşı güçlü, kime karşı zayıf, kimle iyi anlaşır ve hangi eşyaları alabilir.</p>
+ </div>
+ <div class="sduzen">
+  <aside class="secici" aria-label="Kahraman seç">
+   <input class="ara" id="sara" type="search" placeholder="Kahraman ara…" aria-label="Sayaç için kahraman ara">
+   <div class="sliste" id="sliste"></div>
+   <p class="sacik"><i></i> Sayaç bilgisi olan kahraman</p>
+  </aside>
+  <div class="spanel" id="spanel" aria-live="polite"></div>
+ </div>
+</section>
 
 <section class="wrap" id="hakkinda" hidden aria-labelledby="hkB">
  <div class="kanal-kart">
@@ -231,12 +300,34 @@ let V=null;
 const d={ara:'',sinif:null,kor:null,benim:false,kat:null,sev:null,sira:'kat',en:false};
 try{Object.assign(d,JSON.parse(localStorage.getItem('hok-filtre')||'{}'));d.ara=''}catch(e){}
 const sakla=()=>{try{localStorage.setItem('hok-filtre',JSON.stringify(d))}catch(e){}};
-const gorunum=()=>location.hash==='#hakkinda'?'h':location.hash==='#esyalar'?'e':'k';
+const gorunum=()=>location.hash==='#hakkinda'?'h':location.hash==='#esyalar'?'e':location.hash==='#sayaclar'||location.hash.startsWith('#sayac/')?'s':'k';
 // Kahraman bağlantısı: #kahraman/<ad>, ör. #kahraman/luban-no-7. Video açıklamalarına konur.
 const KH='#kahraman/';
 const slug=h=>h.ad.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const sirala=(a,b)=>(b.benim-a.benim)||a.ad.localeCompare(b.ad,'tr');
-let liste=[],sonG=null,itildi=false;
+let liste=[],sonG=null,itildi=false,bekleyenIsik=null;
+// Sayaç sayfası: #sayac/<ad>. Önerilen dizilim kahramanın ilk sınıfına göre seçilir (genel öneri, kahramana özel değil).
+// Adlar veri.json'daki İngilizce eşya adlarıdır (esya[].ad).
+const DIZILIM={
+ 'Nişancı':['Boots of Dexterity','Shadow Ripper','Daybreaker','Eternity Blade','Doomsday','Sky Dome'],
+ 'Büyücü':['Boots of Tranquility','Insatiable Tome','Void Staff','Tome of Wisdom',"Savant's Wrath",'Moon Goddess'],
+ 'Suikastçı':["Giant's Grip",'Boots of Tranquility','Axe of Torment','Siege Breaker','Sky Dome','Phantom'],
+ 'Dövüşçü':['Boots of Fortitude','Axe of Torment','Bloodweeper','Cuirass of Savagery','Ominous Premonition','Sky Dome'],
+ 'Tank':['Boots of Fortitude','Blazing Cape','Glacial Buckler','Longnight Guardian',"Overlord's Platemail",'Winter'],
+ 'Destek':['Guardian - Redemption','Boots of Tranquility','Glacial Buckler','Eye of the Phoenix','Dawnlight','Winter'],
+};
+// Rakipte bu sınıftan bir kahraman varsa alınabilecek eşyalar. Gerekçeler veri.json'daki değerlere dayanır.
+const KARSI={
+ 'Nişancı':[['Boots of Fortitude','+120 fiziksel savunma; temel saldırı hasarını azaltır.'],['Ominous Premonition','+270 fiziksel savunma ve +1.200 can.'],['Glacial Buckler','Büyük bir darbe alınca rakibin saldırı hızını %15, hareket hızını %30 düşürür.'],['Dawnlight','+240 fiziksel savunma ve can yenilenmesi.']],
+ 'Büyücü':[['Boots of Resistance','+120 büyü savunması.'],['Longnight Guardian','+360 büyü savunması ve +1.000 can.'],['Eye of the Phoenix','+240 büyü savunması, +1.200 can ve can yenilenmesi.'],['Runic Blade','Fiziksel taşıyıcı için: saldırının yanında +100 büyü savunması.']],
+ 'Suikastçı':[['Boots of Fortitude','+120 fiziksel savunma.'],['Phantom','Etkinleşince canının %50\'si kadar kalkan verir; ani hasarı karşılar.'],['Sky Dome','Kitle kontrolünü kaldırır, 3 saniye %40 hasar azaltma verir.'],['Moon Goddess','Büyücü için: 1,5 saniye her etkiye karşı bağışıklık.']],
+ 'Dövüşçü':[['Mortal Punisher','Vurduğun hedefin can yenilenmesini ve can çalmasını %35 azaltır.'],['Blazing Cape','Yanan rakibin can yenilenmesini azaltır; iki tür savunma da verir.'],['Ominous Premonition','+270 fiziksel savunma ve +1.200 can.'],['Glacial Buckler','Rakibin saldırı ve hareket hızını düşürür.']],
+ 'Tank':[['Doomsday','Temel saldırılar hedefin mevcut canının %6–8\'i kadar ek hasar verir.'],['Mask of Agony','Yetenekler hedefin mevcut canının %3\'ü kadar ek büyü hasarı verir.'],['Mortal Punisher','Can yenileyen tanklara karşı: iyileşmeyi %35 azaltır.']],
+ 'Destek':[['Mortal Punisher','İyileştiren desteklere karşı: hedefin can yenilenmesini %35 azaltır.'],['Blazing Cape','Yanan rakibin can yenilenmesini azaltır.']],
+};
+const ORMAN={'Büyücü':'Runeblade','Tank':'Rapacious Bite','Destek':'Rapacious Bite'};
+// Kanalın kendi dizilimleri. Örnek: 'Arli':{dizilim:['Boots of Dexterity','Shadow Ripper',...],not:'Kısa açıklama'}
+const KANAL={};
 // Yeni bir sosyal medya hesabı açılınca bu listeye bir satır eklenir.
 const BAGLANTI=[
  {ad:'YouTube',kim:'@GANGRAYOUTUBE',url:'https://www.youtube.com/@GANGRAYOUTUBE',renk:'#FF0033',ikon:'<svg viewBox="0 0 22 16" width="20" height="15"><path d="M8 3.5v9l7.5-4.5z" fill="#fff"/></svg>'},
@@ -326,7 +417,7 @@ function detay(no,odak){
    ${h.kostum.length?`<h4>Kostümler</h4><div>${h.kostum.map(y=>`<span class="etiket">${esc(y)}</span>`).join('')}</div>`:''}
    ${h.ozet?`<h4>Hikâye</h4><p class="ozet">${esc(h.ozet)}</p>`:''}
    <h4>Kaynaklar</h4><p class="ozet"><a href="https://world.honorofkings.com/zlkdatasys/ip/hero/en/${esc(h.no)}.html">Resmî sayfa</a>${h.fandom?` · <a href="https://honor-of-kings.fandom.com/wiki/${esc(encodeURIComponent(h.fandom.replace(/ /g,'_')))}">Fandom</a>`:''}</p>
-   <button class="paylas" id="paylas">🔗 Bağlantıyı kopyala</button>
+   <button class="paylas" id="paylas">🔗 Bağlantıyı kopyala</button> <a class="dtyb" href="#sayac/${esc(slug(h))}">Sayaçlar ve eşyalar →</a>
   </div></div>`;
  dl.scrollTop=0;
  const hedef=KH+slug(h);
@@ -351,14 +442,88 @@ function yelpaze(){
  const P=[[6,8],[30,0],[54,10],[76,2],[14,52],[38,44],[62,54],[84,46]];
  $('#yelpaze').innerHTML=B.slice(0,8).map((h,i)=>`<img src="${esc(h.ikon)}" alt="" style="left:${P[i][0]}%;top:${P[i][1]}%;transform:translateX(-${P[i][0]}%) rotate(${(i%2?4:-4)}deg)">`).join('');
 }
+function hcip(ad){
+ const h=V.kahraman.find(x=>x.ad===ad);if(!h)return '';
+ return `<a class="hc" href="#sayac/${esc(slug(h))}">${h.ikon?`<img src="${esc(h.ikon)}" alt="" loading="lazy">`:''}<span>${esc(h.ad)}</span></a>`;
+}
+// Wiki'nin yazdığı sayaçlar ve ters yönleri: A, B'ye karşı güçlüyse B, A'ya karşı zayıftır.
+function sayaclar(h){
+ const K=V.kahraman,S=x=>x.sayac||{guclu:[],zayif:[],ortak:[]},bir=a=>[...new Set(a)].sort((x,y)=>x.localeCompare(y,'tr'));
+ return{
+  guclu:bir([...S(h).guclu,...K.filter(x=>S(x).zayif.includes(h.ad)).map(x=>x.ad)]),
+  zayif:bir([...S(h).zayif,...K.filter(x=>S(x).guclu.includes(h.ad)).map(x=>x.ad)]),
+  ortak:bir([...S(h).ortak,...K.filter(x=>S(x).ortak.includes(h.ad)).map(x=>x.ad)])};
+}
+const sayacVar=h=>{const s=sayaclar(h);return s.guclu.length+s.zayif.length+s.ortak.length>0};
+function esyaKart(ad,gerekce){
+ const e=V.esya.find(x=>x.ad===ad);if(!e)return '';
+ return `<li><button class="dz" data-git="${esc(e.ad)}" title="Eşyalarda göster">${rozet(e.kat,Math.min(e.sev,3)||1)}<b>${esc(e.ad_tr||e.ad)}</b><span class="altin">${e.fiyat??'—'}</span><span class="alt2"><span lang="en">${esc(e.ad)}</span> · ${esc(e.kat)}</span><span class="ne2">${esc(gerekce||e.ne||'')}</span></button></li>`;
+}
+function secimCiz(){
+ const q=$('#sara').value.toLocaleLowerCase('tr'),sec=secili();
+ const ls=$('#sliste'),ust=ls.scrollTop,sol=ls.scrollLeft;
+ const L=[...V.kahraman].sort(sirala).filter(h=>!q||[h.ad,h.unvan,...h.sinif].join(' ').toLocaleLowerCase('tr').includes(q));
+ $('#sliste').innerHTML=L.map(h=>`<a class="sk" href="#sayac/${esc(slug(h))}"${sec===h?' aria-current="true"':''}>${h.ikon?`<img src="${esc(h.ikon)}" alt="" loading="lazy">`:''}<span>${esc(h.ad)}</span>${sayacVar(h)?'<i title="Sayaç bilgisi var"></i>':''}</a>`).join('')||'<p class="alt2">Kahraman bulunamadı.</p>';
+ ls.scrollTop=ust;ls.scrollLeft=sol;
+}
+// Seçili kahramanı listenin görünen kısmına getirir (sayfayı kaydırmadan).
+function seciliGoster(){
+ const ls=$('#sliste'),c=ls.querySelector('[aria-current]');if(!c)return;
+ ls.scrollTop=c.offsetTop-ls.offsetTop-ls.clientHeight/2+c.offsetHeight/2;
+ ls.scrollLeft=c.offsetLeft-ls.offsetLeft-ls.clientWidth/2+c.offsetWidth/2;
+}
+function secili(){
+ if(!location.hash.startsWith('#sayac/'))return null;
+ const s=decodeURIComponent(location.hash.slice(7)).toLowerCase();
+ return V.kahraman.find(x=>slug(x)===s)||null;
+}
+function sayacCiz(){
+ secimCiz();
+ const h=secili(),P=$('#spanel');
+ if(!h){
+  const B=V.kahraman.filter(x=>x.benim).sort(sirala);
+  P.innerHTML=`<div class="sbos"><div><h2>Bir kahraman seç</h2><p>Listeden bir kahraman seç ya da kanalda oynananlardan başla:</p><div class="hcler" style="justify-content:center">${B.map(x=>hcip(x.ad)).join('')}</div></div></div>`;
+  return;
+ }
+ const s=sayaclar(h),sinif=h.sinif[0];
+ const kol=(baslik,alt,renk,L)=>`<div class="kol" style="--r:${renk}"><h3>${baslik}</h3><p>${alt}</p>${L.length?`<div class="hcler">${L.map(hcip).join('')}</div>`:'<p class="yok">Bilgi yok.</p>'}</div>`;
+ const D=(DIZILIM[sinif]||[]).filter(a=>V.esya.some(e=>e.ad===a));
+ const toplam=D.reduce((t,a)=>t+(V.esya.find(e=>e.ad===a).fiyat||0),0);
+ const notlar=[];
+ if(h.koridor.includes('Orman')&&sinif!=='Suikastçı'){const o=V.esya.find(e=>e.ad===(ORMAN[sinif]||"Giant's Grip"));o&&notlar.push(`Ormanda oynarsan ilk eşya bir orman eşyası olur: <b>${esc(o.ad_tr)}</b> (${esc(o.ad)}).`)}
+ if(h.koridor.includes('Gezici')&&sinif!=='Destek')notlar.push('Gezici oynarsan ilk eşya bir gezici eşyası olur, ör. <b>Muhafız - Kurtuluş</b>.');
+ if(h.sinif.length>1)notlar.push(`Bu kahraman ${esc(h.sinif.join(' / '))}; dizilim ilk sınıfına (${esc(sinif)}) göre.`);
+ const KS=[...new Map(h.sinif.flatMap(c=>KARSI[c]||[]).map(x=>[x[0],x])).values()].slice(0,6);
+ const kn=KANAL[h.ad];
+ P.innerHTML=`<div class="sust">${h.ikon?`<img src="${esc(h.ikon)}" alt="">`:''}<div><h2>${esc(h.ad)}</h2><div class="alt2">${esc(h.unvan)} · ${esc(h.sinif.join(', '))}${h.koridor.length?' · '+esc(h.koridor.join(', ')):''}</div></div><a class="dtyb" href="${KH}${esc(slug(h))}">Kahraman ayrıntısı</a></div>
+ <div class="suc">
+  ${kol('Güçlü olduğu','Bu kahramanlara karşı avantajlı.','#3F9A6B',s.guclu)}
+  ${kol('Zayıf olduğu','Bu kahramanlar onu zorlar.','#E0663F',s.zayif)}
+  ${kol('İyi anlaştığı','Aynı takımda uyumlu.','#6E6BE8',s.ortak)}
+ </div>
+ ${h.benim?`<div class="kanalb"><h3>★ Kanal dizilimi</h3>${kn?`${kn.not?`<p>${esc(kn.not)}</p>`:''}<ol class="dizi">${kn.dizilim.map(a=>esyaKart(a)).join('')}</ol>`:'<p>Bu kahraman kanalda oynanıyor. Kanalın kendi eşya dizilimi yakında eklenecek.</p>'}</div>`:''}
+ <div class="sbolum"><h3>Önerilen eşyalar</h3>${D.length?`<p>${esc(sinif)} sınıfı için genel bir başlangıç dizilimi; kahramana özel değil. Maça göre değiştir.</p>
+  <ol class="dizi">${D.map(a=>esyaKart(a)).join('')}</ol>
+  <p class="toplam">Toplam: <b>${toplam.toLocaleString('tr')}</b> altın</p>`:`<p>${esc(h.ad)} her sınıfta oynanabiliyor; oynadığın role uygun bir sınıfın dizilimine bak, ör. ${['Nişancı','Büyücü','Tank'].map(c=>{const x=V.kahraman.find(k=>k.sinif[0]===c&&k.benim)||V.kahraman.find(k=>k.sinif[0]===c);return x?`<a href="#sayac/${esc(slug(x))}">${esc(c)} (${esc(x.ad)})</a>`:''}).join(', ')}.</p>`}
+  ${notlar.length?`<ul class="notlar">${notlar.map(n=>`<li>${n}</li>`).join('')}</ul>`:''}
+ </div>
+ ${KS.length?`<div class="sbolum"><h3>${esc(h.ad)} rakipteyse</h3><p>Karşı takımda ${esc(h.ad)} varsa alınabilecek eşyalar.</p><ol class="dizi">${KS.map(([a,g])=>esyaKart(a,g)).join('')}</ol></div>`:''}
+ <p class="uyari">Sayaçlar topluluk wiki'sindeki "Partners and Counters" bölümünden alındı; bir kahraman başka birine karşı güçlü yazılmışsa öteki için ters yönü de gösterilir. Wiki'de bu bilgi çoğu kahraman için eksik. Eşya önerileri sınıfa göre genel önerilerdir, oyundaki meta dizilimleri değildir.</p>`;
+}
 function ciz(){
  const g=gorunum();sonG=g;
- for(const[id,v]of[['#tK','k'],['#tE','e'],['#tH','h']]){const a=$(id);g===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
- const h=g==='h';$('#hakkinda').hidden=!h;$('#anaKap').hidden=h;$('#ustBant').hidden=h;
+ for(const[id,v]of[['#tK','k'],['#tE','e'],['#tS','s'],['#tH','h']]){const a=$(id);g===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+ const h=g==='h',sy=g==='s';$('#hakkinda').hidden=!h;$('#sayacKap').hidden=!sy;$('#anaKap').hidden=h||sy;$('#ustBant').hidden=h||sy;
+ if(sy){sayacCiz();seciliGoster();scrollTo(0,0);return}
  if(h){$('#baglanti').innerHTML=BAGLANTI.map(b=>`<li><a href="${esc(b.url)}"><span class="ik" style="background:${esc(b.renk)}">${b.ikon}</span><span>${esc(b.ad)}<small>${esc(b.kim)}</small></span></a></li>`).join('');scrollTo(0,0);return}
  filtreCiz();
- g==='k'?kahramanCiz():esyaCiz();
+ g==='k'?kahramanCiz():esyaCiz(bekleyenIsik);bekleyenIsik=null;
 }
+$('#sara').addEventListener('input',()=>secimCiz());
+$('#spanel').addEventListener('click',ev=>{
+ const g=ev.target.closest('[data-git]');if(!g)return;
+ d.kat=null;d.sev=null;bekleyenIsik=g.dataset.git;location.hash='#esyalar';
+});
 $('#filtre').addEventListener('click',ev=>{
  const b=ev.target.closest('.cip');if(!b)return;
  const f=b.dataset.f;
@@ -387,13 +552,14 @@ $('#dlg').addEventListener('close',()=>{
 addEventListener('hashchange',()=>{
  if(!V)return;
  if(gorunum()!==sonG){d.ara='';ciz()}
+ else if(sonG==='s'){sayacCiz();if(innerWidth<=860)$('#spanel').scrollIntoView({block:'start'})}
  if(location.hash.startsWith(KH))linkAc();
  else if($('#dlg').open){itildi=false;$('#dlg').close()}
 });
 // "/" tuşu aramaya gider.
 addEventListener('keydown',ev=>{
  if(ev.key!=='/'||ev.ctrlKey||ev.metaKey||$('#dlg').open||/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName))return;
- const a=$('#ara');if(a&&!$('#anaKap').hidden){ev.preventDefault();a.focus()}
+ const a=$('#anaKap').hidden?$('#sayacKap').hidden?null:$('#sara'):$('#ara');if(a){ev.preventDefault();a.focus()}
 });
 fetch('veri.json').then(r=>r.json()).then(j=>{
  V=j;$('#sK').firstChild.textContent=j.kahraman.length+' ';$('#sE').firstChild.textContent=j.esya.length+' ';
