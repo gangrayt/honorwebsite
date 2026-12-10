@@ -1,6 +1,6 @@
 # Honor of Kings rehberi
 
-GANGRA YT ([youtube.com/@GANGRAYT](https://www.youtube.com/@GANGRAYT)) kanalının Türkçe başvuru sayfası.
+GANGRA YOUTUBE ([YouTube](https://www.youtube.com/@GANGRAYOUTUBE), [Instagram](https://www.instagram.com/gangrayoutube/), [TikTok](https://www.tiktok.com/@gangrayoutube)) kanalının Türkçe başvuru sayfası.
 
 Honor of Kings için Türkçe kahraman ve eşya rehberi: 113 kahraman (sınıf, koridor, bölge, yetenek adları, kostümler, hikâye) ve 132 eşya (fiyat, Türkçe özellik ve pasif açıklamaları, tarif). Tek sayfalık statik site; GitHub Pages ile yayınlanır.
 
@@ -11,6 +11,7 @@ Honor of Kings için Türkçe kahraman ve eşya rehberi: 113 kahraman (sınıf, 
 | `veri.json` | Kahraman ve eşya verisi |
 | `ikon/` | Kahraman portreleri (176 piksel, WebP) |
 | `banner.webp`, `profil.webp` | Kanalın afişi ve simgesi (kanalın kendi görsellerinden) |
+| `og.jpg` | Bağlantı paylaşılınca görünen önizleme görseli (afişten) |
 | `araclar/cek.py` | Veriyi kaynaklardan çeker |
 | `araclar/cevir.py` | Eşya özelliklerini ve pasiflerini Türkçeye çevirir |
 | `araclar/cek_tr.py`, `kahraman_tr.py`, `esya_tr.py` | Resmî Türkçe kahraman metinleri, eşya Türkçe adları ve açıklamaları |

@@ -43,7 +43,10 @@ Sıra önemli: 4 ve 5, 2'nin çıktısı üzerinde çalışır.
 - Eşya adları ve açıklamaları benim çevirim. Oyundaki Türkçe adlardan farklı olabilir; sayfanın altında belirtiliyor ve İngilizce ad her kartta küçük yazıyla duruyor.
 - Sayfa yalnız açık renkte: kemik rengi zemin, siyah yazı, parlak sarı vurgu.
 - Kanalın adının kökeni (Gangra) sayfada anlatılmıyor; kullanıcı istemedi.
-- Sosyal bağlantılar `index.html` içindeki `BAGLANTI` listesinden gelir.
+- Sosyal bağlantılar `index.html` içindeki `BAGLANTI` listesinden gelir. Kanalın adı GANGRA YOUTUBE; hesaplar: YouTube `@GANGRAYOUTUBE`, Instagram ve TikTok `@gangrayoutube`. Eski `@GANGRAYT` adresi kullanılmaz.
+- Her kahramanın kendi adresi var: `#kahraman/<ad>`. Ad küçük harfe çevrilir, harf ve rakam dışındaki her şey `-` olur (ör. `#kahraman/luban-no-7`, `#kahraman/ao-yin`). Video açıklamalarına bu bağlantı konur. Ayrıntı penceresindeki "Bağlantıyı kopyala" düğmesi bunu verir.
+- Ayrıntı penceresinde önceki/sonraki (düğme ya da ← →) ızgarada görünen sırayı izler; kahraman süzgeçte yoksa bütün listeyi. `/` tuşu aramaya gider.
+- Paylaşım önizlemesi `og.jpg` (1200×630, afişin ortasından kırpıldı). Site adresi değişirse `index.html` başındaki `og:` ve `canonical` adresleri de değişmeli.
 
 ## Sayfayı denetlemek
 - Yerelde sunucu: `python3 -m http.server 8765`.
@@ -54,3 +57,5 @@ Sıra önemli: 4 ve 5, 2'nin çıktısı üzerinde çalışır.
 - 2026-12-09: Açık renkli tasarım, GANGRA logosu ve "Kanal hakkında" bölümü. Ardından modern tasarım: cam üst çubuk, hap sekmeler, kahraman yelpazesi, yeni kartlar.
 - 2026-12-09: Resmî Türkçe kahraman hikâyeleri ve sözleri, eşyaların Türkçe adları ve "ne işe yarar" satırları.
 - 2026-12-09: Site `gangrayt/honorwebsite` deposuna taşındı. Yayın: GitHub Pages, `main` dalı, kök klasör.
+- 2026-12-10: Kanal adı ve adresi GANGRA YOUTUBE / `@GANGRAYOUTUBE` olarak düzeltildi; Instagram ve TikTok bağlantıları eklendi. Kahraman bağlantıları (`#kahraman/<ad>`), ayrıntıda önceki/sonraki ve bağlantı kopyalama, `/` ile arama, paylaşım önizlemesi (açıklama, `og:` etiketleri, `og.jpg`).
+- Not: Claude uygulamasının tarayıcı paneli gizliyken dialog `close` olayı gecikiyor; davranış denetimi görünür bir tarayıcıda (Playwright) yapılmalı.
