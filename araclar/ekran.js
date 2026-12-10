@@ -1,6 +1,6 @@
 // Görünüm denetimi: masaüstü (1380 px) ve telefon (390 px) ekran görüntüleri, sayfa hatası ve yatay taşma.
 // Kullanım: önce kökte `python3 -m http.server 8765`, sonra `node araclar/ekran.js [çıktı_klasörü]`.
-// Sorun bulursa 1 koduyla çıkar (haftalık görev bu durumda push etmez).
+// Sorun bulursa 1 koduyla çıkar; bu durumda push edilmez.
 const fs=require('fs'),path=require('path'),os=require('os');
 const {chromium}=require(path.join(__dirname,'node_modules','playwright-core'));
 function tarayici(){

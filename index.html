@@ -287,7 +287,7 @@ footer .wm{height:18px;margin-bottom:12px}
 <section class="wrap" id="gelisKap" hidden aria-labelledby="gB">
  <div class="sbas">
   <h1 id="gB">Son <b>gelişmeler</b></h1>
-  <p>Yeni ve gelecek kahramanlar, yama ve sezon notları. Resmî Türkçe duyurulardan kısa özetler; her pazar kontrol edilir.</p>
+  <p>Yeni ve gelecek kahramanlar, yama ve sezon notları. Resmî Türkçe duyurulardan kısa özetler.</p>
  </div>
  <div class="cipler" id="gsuz" role="group" aria-label="Gelişme türü"></div>
  <div class="hblar" id="hblar"></div>
@@ -342,7 +342,7 @@ const KH='#kahraman/';
 const slug=h=>h.ad.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const sirala=(a,b)=>(b.benim-a.benim)||a.ad.localeCompare(b.ad,'tr');
 let liste=[],sonG=null,itildi=false,bekleyenIsik=null;
-// Gelişmeler haber.json'dan gelir (haftalık görev günceller). Yüklenemezse şerit ve sekme boş kalır.
+// Gelişmeler haber.json'dan gelir (NOTLAR.md, "Gelişmeleri kontrol etmek"). Yüklenemezse şerit ve sekme boş kalır.
 let H,gtur='hepsi'; // H: undefined = yükleniyor, null = yüklenemedi
 const TUR={kahraman:['k','Yeni kahraman'],yama:['y','Yama']};
 const trTarih=t=>new Date(t+'T12:00:00').toLocaleDateString('tr',{day:'numeric',month:'long',year:'numeric'});

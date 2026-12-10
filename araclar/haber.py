@@ -7,7 +7,7 @@ Kullanım: python3 araclar/haber.py [haber.json] [veri.json]
 
 - haber.json'da olmayan uygun haberlerin tam metnini veri/haber/<id>.txt dosyasına yazar.
 - Resmî kahraman listesini veri.json ile karşılaştırıp yeni kahramanları raporlar.
-- Maddeleri bu betik yazmaz; çıktıyı okuyan kişi (ya da haftalık görev) haber.json'a ekler.
+- Maddeleri bu betik yazmaz; çıktıyı okuyan kişi haber.json'a ekler.
 Kaynak ve alınan türler için NOTLAR.md'deki "Gelişmeler" bölümüne bakın.
 """
 import html, json, os, pathlib, re, sys, time, urllib.request
