@@ -1,0 +1,8 @@
+{
+  "name": "honorwebsite-araclar",
+  "private": true,
+  "description": "Görünüm denetimi (ekran.js) için Playwright. Kurulum: cd araclar && npm install",
+  "dependencies": {
+    "playwright-core": "1.57.0"
+  }
+}

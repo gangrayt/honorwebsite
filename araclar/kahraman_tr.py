@@ -2,25 +2,8 @@
 """Kahramanlara resmî sitenin Türkçe metinlerini işler. Kullanım: kahraman_tr.py veri.json tr.json"""
 import json, sys
 
-UZ = {"Gap-Close": "Mesafe kapatma", "Crowd Control": "Kitle kontrolü", "CC": "Kitle kontrolü", "Cleanup": "Temizlik (bitirici)",
-      "Team Buffs": "Takım güçlendirme", "Ranged Harass": "Uzaktan taciz", "Sustained Damage": "Sürekli hasar", "Initiate": "Savaşı başlatma",
-      "Recovery": "İyileşme", "Poke": "Uzaktan dürtme", "Burst": "Ani hasar", "Heal": "İyileştirme", "Frozen": "Dondurma", "Shield": "Kalkan",
-      "Pushing": "Kule yıkma", "Push": "Kule yıkma", "Sorcery": "Büyü", "Burst Assassin": "Ani hasarlı suikastçı",
-      "Maximum Attack Speed": "Yüksek saldırı hızı", "Resurrect": "Diriltme", "All Specialty": "Her alanda", "Lifesteal": "Can çalma",
-      "Distance Increases Damage": "Uzaklık arttıkça hasar artar", "Support": "Destek", "Carry": "Takımı taşıma", "Traverse Terrain": "Araziden geçme",
-      "Damage Absorption": "Hasar emme", "Dash": "Atılma", "Solo": "Tek başına", "Group Damage": "Alan hasarı", "Damage Reduction": "Hasar azaltma",
-      "Tank": "Tank", "True Damage": "Gerçek hasar", "Teleport": "Işınlanma", "Sustained Crowd Control": "Sürekli kitle kontrolü",
-      "Flexible": "Esnek", "Long Range Vision": "Uzak görüş"}
-BOLGE = {"Gün Batımı": "Günbatımı"}
-
-
-def bas(s):
-    s = (s or "").strip()
-    if s in ("-", "？", "?"):
-        return ""
-    ilk = {"i": "İ", "ı": "I"}.get(s[:1], s[:1].upper())
-    return ilk + s[1:]
-
+sys.path.insert(0, __import__("os").path.dirname(__file__))
+from ortak import UZ, BOLGE, bas  # noqa: E402
 
 d = json.load(open(sys.argv[1], encoding="utf-8"))
 tr = json.load(open(sys.argv[2], encoding="utf-8"))

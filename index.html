@@ -183,6 +183,30 @@ dialog::backdrop{background:rgba(23,21,15,.35);backdrop-filter:blur(4px)}
 .sbos{display:grid;place-items:center;text-align:center;min-height:280px;color:var(--soft)}
 .sbos h2{font-size:24px;font-weight:800;color:var(--ink);margin-bottom:8px}
 .uyari{margin-top:26px;font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+.serit{margin-bottom:22px}
+.sbaslik{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sbaslik h2{font-size:20px;font-weight:800}
+.sbaslik a{font:700 14px Montserrat,sans-serif;text-decoration-color:var(--sari);text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
+.skartlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mk{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--golge)}
+.mk:hover{box-shadow:0 0 0 2px var(--sari),var(--golge)}
+.mk h3{font-size:16px;font-weight:800;margin:8px 0 4px}
+.mk p{margin:0;font-size:14px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hbu{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--soft);font-size:13px}
+.rz{display:inline-block;font:800 11px Montserrat,sans-serif;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.rz.k{background:var(--sari);border-color:var(--sari);color:var(--koyu)}
+.rz.y{background:#E9E8FB;border-color:#D3D1F7;color:#3B3896}
+#gelisKap{padding-top:clamp(24px,4vw,44px);padding-bottom:64px}
+#gsuz{margin-bottom:16px}
+.hblar{display:grid;gap:14px;max-width:880px}
+.hb{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--golge)}
+.hb h3{font-size:clamp(19px,2.4vw,22px);font-weight:800;margin:10px 0 8px}
+.hb ul{margin:0;padding-left:20px}
+.hb li{margin:5px 0;font-size:15px}
+.hb .hcler{margin-top:12px}
+.hb .dtyb{margin-top:14px}
+.hc.yakinda{padding-left:11px;border-style:dashed;color:var(--soft)}
+.kart .yeni{left:auto;right:10px;background:var(--ink);color:#fff}
 #hakkinda{padding-top:24px;padding-bottom:64px}
 .kanal-kart{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--golge)}
 .afis{width:100%;height:auto;display:block;background:var(--resim)}
@@ -203,7 +227,7 @@ footer{color:var(--soft);font-size:13px;padding-top:28px;padding-bottom:40px;bor
 footer .wm{height:18px;margin-bottom:12px}
 @media(max-width:860px){.ust .wrap{grid-template-columns:1fr}.yelpaze{height:auto;display:flex;flex-wrap:nowrap;justify-content:flex-start;padding-left:14px;overflow:hidden}.yelpaze img{position:static;width:54px;margin-left:-14px;border-width:3px;transform:none!important}.hk{grid-template-columns:1fr}.sduzen{grid-template-columns:1fr}.secici{position:static}.sliste{display:flex;overflow-x:auto;max-height:none;gap:4px;padding-bottom:4px;scrollbar-width:thin}.sk{flex:none;width:76px;flex-direction:column;gap:4px;font-size:12px;text-align:center;line-height:1.2;padding:6px 4px}.sk img{width:48px;height:48px}.sk i{position:absolute;top:6px;right:12px;margin:0}.suc{grid-template-columns:1fr}.sust .dtyb{margin-left:0}}
 @media(max-width:720px){.bar .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:10px}.yt.ust-yt{margin-left:auto}.sekme{order:3;margin-left:0;width:100%}.sekme a{flex:1 1 auto;justify-content:center;padding:0 8px;font-size:13px}html{scroll-padding-top:190px}}
-@media(max-width:600px){.wm{height:19px}.uzun{display:none}.kisa{display:inline}.yt{height:40px;padding:0 14px}.izgara{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kart .alt{padding:10px 11px 12px}.kart h3{font-size:15px}.grup{flex-direction:column;align-items:stretch;gap:6px}.grup>b{width:auto}.grup .cipler{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.filtre{padding:12px;border-radius:16px}.esyalar{grid-template-columns:1fr}.dty{grid-template-columns:1fr}.dty .sol{padding:70px 20px 8px}.dty .sol img{width:150px}.dty .sag{max-height:none;padding:16px 20px 24px}dialog{max-height:94vh;overflow:auto}.kanal{grid-template-columns:auto minmax(0,1fr);padding:0 18px;margin-top:-30px}.kanal img{width:80px;height:80px;border-width:4px}.kanal h2{margin-top:30px}.kanal .yt{grid-column:1/-1;margin-top:0;justify-self:start}.hk{padding:18px 18px 24px}}
+@media(max-width:600px){.sekme a{padding:0 6px;font-size:12px}.skartlar{display:flex;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}.mk{flex:none;width:260px}.hb{padding:16px}.wm{height:19px}.uzun{display:none}.kisa{display:inline}.yt{height:40px;padding:0 14px}.izgara{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kart .alt{padding:10px 11px 12px}.kart h3{font-size:15px}.grup{flex-direction:column;align-items:stretch;gap:6px}.grup>b{width:auto}.grup .cipler{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.filtre{padding:12px;border-radius:16px}.esyalar{grid-template-columns:1fr}.dty{grid-template-columns:1fr}.dty .sol{padding:70px 20px 8px}.dty .sol img{width:150px}.dty .sag{max-height:none;padding:16px 20px 24px}dialog{max-height:94vh;overflow:auto}.kanal{grid-template-columns:auto minmax(0,1fr);padding:0 18px;margin-top:-30px}.kanal img{width:80px;height:80px;border-width:4px}.kanal h2{margin-top:30px}.kanal .yt{grid-column:1/-1;margin-top:0;justify-self:start}.hk{padding:18px 18px 24px}}
 @media(prefers-reduced-motion:reduce){.kart,.yt{transition:none}.kart:hover,.yt:hover{transform:none}}
 </style>
 </head>
@@ -223,6 +247,7 @@ footer .wm{height:18px;margin-bottom:12px}
   <a href="#kahramanlar" id="tK">Kahramanlar</a>
   <a href="#esyalar" id="tE">Eşyalar</a>
   <a href="#sayaclar" id="tS">Sayaçlar</a>
+  <a href="#gelismeler" id="tG">Gelişmeler</a>
   <a href="#hakkinda" id="tH">Kanal</a>
  </div>
  <a class="yt ust-yt" href="https://www.youtube.com/@GANGRAYOUTUBE"><svg viewBox="0 0 22 16" aria-hidden="true"><use href="#ytik"/></svg><span class="uzun">Kanala abone ol</span><span class="kisa">YouTube</span></a>
@@ -239,6 +264,7 @@ footer .wm{height:18px;margin-bottom:12px}
 </div></header>
 
 <main class="wrap" id="anaKap">
+ <div class="serit" id="serit" hidden></div>
  <div class="filtre" id="filtre"></div>
  <div id="ana"><p class="bos" id="yuk">Veri yükleniyor…</p></div>
 </main>
@@ -256,6 +282,16 @@ footer .wm{height:18px;margin-bottom:12px}
   </aside>
   <div class="spanel" id="spanel" aria-live="polite"></div>
  </div>
+</section>
+
+<section class="wrap" id="gelisKap" hidden aria-labelledby="gB">
+ <div class="sbas">
+  <h1 id="gB">Son <b>gelişmeler</b></h1>
+  <p>Yeni ve gelecek kahramanlar, yama ve sezon notları. Resmî Türkçe duyurulardan kısa özetler; her pazar kontrol edilir.</p>
+ </div>
+ <div class="cipler" id="gsuz" role="group" aria-label="Gelişme türü"></div>
+ <div class="hblar" id="hblar"></div>
+ <p class="uyari" id="gkontrol"></p>
 </section>
 
 <section class="wrap" id="hakkinda" hidden aria-labelledby="hkB">
@@ -300,12 +336,18 @@ let V=null;
 const d={ara:'',sinif:null,kor:null,benim:false,kat:null,sev:null,sira:'kat',en:false};
 try{Object.assign(d,JSON.parse(localStorage.getItem('hok-filtre')||'{}'));d.ara=''}catch(e){}
 const sakla=()=>{try{localStorage.setItem('hok-filtre',JSON.stringify(d))}catch(e){}};
-const gorunum=()=>location.hash==='#hakkinda'?'h':location.hash==='#esyalar'?'e':location.hash==='#sayaclar'||location.hash.startsWith('#sayac/')?'s':'k';
+const gorunum=()=>location.hash==='#hakkinda'?'h':location.hash==='#esyalar'?'e':location.hash==='#gelismeler'?'g':location.hash==='#sayaclar'||location.hash.startsWith('#sayac/')?'s':'k';
 // Kahraman bağlantısı: #kahraman/<ad>, ör. #kahraman/luban-no-7. Video açıklamalarına konur.
 const KH='#kahraman/';
 const slug=h=>h.ad.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const sirala=(a,b)=>(b.benim-a.benim)||a.ad.localeCompare(b.ad,'tr');
 let liste=[],sonG=null,itildi=false,bekleyenIsik=null;
+// Gelişmeler haber.json'dan gelir (haftalık görev günceller). Yüklenemezse şerit ve sekme boş kalır.
+let H,gtur='hepsi'; // H: undefined = yükleniyor, null = yüklenemedi
+const TUR={kahraman:['k','Yeni kahraman'],yama:['y','Yama']};
+const trTarih=t=>new Date(t+'T12:00:00').toLocaleDateString('tr',{day:'numeric',month:'long',year:'numeric'});
+// Son 30 günde bir haberde geçen kahramanlar kartta "Yeni" rozetiyle görünür.
+const yeniler=()=>new Set((H?.haber||[]).filter(x=>Date.now()-new Date(x.tarih+'T12:00:00')<30*864e5).flatMap(x=>x.kahraman||[]));
 // Sayaç sayfası: #sayac/<ad>. Önerilen dizilim kahramanın ilk sınıfına göre seçilir (genel öneri, kahramana özel değil).
 // Adlar veri.json'daki İngilizce eşya adlarıdır (esya[].ad).
 const DIZILIM={
@@ -361,10 +403,10 @@ function filtreCiz(){
 function kahramanCiz(){
  const q=d.ara.toLocaleLowerCase('tr');
  const L=V.kahraman.filter(h=>(!d.benim||h.benim)&&(!d.sinif||h.sinif.includes(d.sinif))&&(!d.kor||h.koridor.includes(d.kor))&&(!q||[h.ad,h.unvan,h.kimlik,h.bolge,h.yer,h.uzman,...h.yetenek].join(' ').toLocaleLowerCase('tr').includes(q)));
- L.sort(sirala);liste=L;
+ L.sort(sirala);liste=L;const Y=yeniler();
  $('#ana').innerHTML=`<p class="bilgi">${L.length} kahraman${d.benim?' · kanalda oynanan sekiz kahraman':''}</p>`+(L.length?`<div class="izgara">${L.map(h=>`
  <button class="kart" data-no="${esc(h.no)}" aria-label="${esc(h.ad)}, ${esc(h.unvan)}">
-  <div class="resim">${h.ikon?`<img src="${esc(h.ikon)}" alt="" loading="lazy" width="176" height="188">`:''}${h.benim?'<span class="yz">★ Kanalda</span>':''}</div>
+  <div class="resim">${h.ikon?`<img src="${esc(h.ikon)}" alt="" loading="lazy" width="176" height="188">`:''}${h.benim?'<span class="yz">★ Kanalda</span>':''}${Y.has(h.ad)?'<span class="yz yeni">Yeni</span>':''}</div>
   <div class="alt"><h3>${esc(h.ad)}</h3><div class="un">${esc(h.unvan)}</div>${h.sinif.map(s=>`<span class="etiket">${esc(s)}</span>`).join('')}</div>
  </button>`).join('')}</div>`:'<p class="bos">Bu süzgeçlerle kahraman yok.</p>');
 }
@@ -510,16 +552,33 @@ function sayacCiz(){
  ${KS.length?`<div class="sbolum"><h3>${esc(h.ad)} rakipteyse</h3><p>Karşı takımda ${esc(h.ad)} varsa alınabilecek eşyalar.</p><ol class="dizi">${KS.map(([a,g])=>esyaKart(a,g)).join('')}</ol></div>`:''}
  <p class="uyari">Sayaçlar topluluk wiki'sindeki "Partners and Counters" bölümünden alındı; bir kahraman başka birine karşı güçlü yazılmışsa öteki için ters yönü de gösterilir. Wiki'de bu bilgi çoğu kahraman için eksik. Eşya önerileri sınıfa göre genel önerilerdir, oyundaki meta dizilimleri değildir.</p>`;
 }
+function rozetTur(x){const t=TUR[x.tur]||['','Duyuru'];return `<span class="rz ${t[0]}">${esc(t[1])}</span>`}
+function seritCiz(){
+ const S=$('#serit'),L=(H?.haber||[]).slice(0,3);
+ S.hidden=gorunum()!=='k'||!L.length;if(S.hidden)return;
+ S.innerHTML=`<div class="sbaslik"><h2>Son gelişmeler</h2><a href="#gelismeler">Tümü →</a></div><div class="skartlar">${L.map(x=>`<a class="mk" href="#gelismeler"><div class="hbu"><time datetime="${esc(x.tarih)}">${esc(trTarih(x.tarih))}</time>${rozetTur(x)}</div><h3>${esc(x.baslik)}</h3><p>${esc((x.madde||[])[0]||'')}</p></a>`).join('')}</div>`;
+}
+function gelismeCiz(){
+ const T=[['hepsi','Tümü'],['kahraman','Kahraman'],['yama','Yama']];
+ $('#gsuz').innerHTML=T.map(([k,a])=>`<button class="cip" data-g="${k}" aria-pressed="${gtur===k}">${a}</button>`).join('');
+ const L=(H?.haber||[]).filter(x=>gtur==='hepsi'||(gtur==='kahraman'?x.tur==='kahraman'||(x.kahraman||[]).length:x.tur===gtur));
+ const cip=ad=>{const h=V.kahraman.find(k=>k.ad===ad);return h?`<a class="hc" href="${KH}${esc(slug(h))}">${h.ikon?`<img src="${esc(h.ikon)}" alt="" loading="lazy">`:''}<span>${esc(h.ad)}</span></a>`:`<span class="hc yakinda">${esc(ad)} · Yakında</span>`};
+ $('#hblar').innerHTML=H===undefined?'<p class="bos">Yükleniyor…</p>':!H?'<p class="bos">Gelişmeler yüklenemedi. Sayfayı yenileyin.</p>':L.length?L.map(x=>`<article class="hb"><div class="hbu"><time datetime="${esc(x.tarih)}">${esc(trTarih(x.tarih))}</time>${rozetTur(x)}</div><h3>${esc(x.baslik)}</h3>${(x.madde||[]).length?`<ul>${x.madde.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}${(x.kahraman||[]).length?`<div class="hcler">${x.kahraman.map(cip).join('')}</div>`:''}${x.url?`<a class="dtyb" href="${esc(x.url)}" target="_blank" rel="noopener">Resmî duyuru →</a>`:''}</article>`).join(''):'<p class="bos">Bu türde gelişme yok.</p>';
+ $('#gkontrol').textContent=H?.guncel?`Son kontrol: ${trTarih(H.guncel)}. Özetler resmî Türkçe duyurulardan (honorofkings.com) hazırlanır; ayrıntı için resmî duyuruya bakın.`:'';
+}
 function ciz(){
  const g=gorunum();sonG=g;
- for(const[id,v]of[['#tK','k'],['#tE','e'],['#tS','s'],['#tH','h']]){const a=$(id);g===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
- const h=g==='h',sy=g==='s';$('#hakkinda').hidden=!h;$('#sayacKap').hidden=!sy;$('#anaKap').hidden=h||sy;$('#ustBant').hidden=h||sy;
+ for(const[id,v]of[['#tK','k'],['#tE','e'],['#tS','s'],['#tG','g'],['#tH','h']]){const a=$(id);g===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+ const h=g==='h',sy=g==='s',gl=g==='g';$('#hakkinda').hidden=!h;$('#sayacKap').hidden=!sy;$('#gelisKap').hidden=!gl;$('#anaKap').hidden=h||sy||gl;$('#ustBant').hidden=h||sy||gl;
+ seritCiz();
+ if(gl){gelismeCiz();scrollTo(0,0);return}
  if(sy){sayacCiz();seciliGoster();scrollTo(0,0);return}
  if(h){$('#baglanti').innerHTML=BAGLANTI.map(b=>`<li><a href="${esc(b.url)}"><span class="ik" style="background:${esc(b.renk)}">${b.ikon}</span><span>${esc(b.ad)}<small>${esc(b.kim)}</small></span></a></li>`).join('');scrollTo(0,0);return}
  filtreCiz();
  g==='k'?kahramanCiz():esyaCiz(bekleyenIsik);bekleyenIsik=null;
 }
 $('#sara').addEventListener('input',()=>secimCiz());
+$('#gsuz').addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(b){gtur=b.dataset.g;gelismeCiz()}});
 $('#spanel').addEventListener('click',ev=>{
  const g=ev.target.closest('[data-git]');if(!g)return;
  d.kat=null;d.sev=null;bekleyenIsik=g.dataset.git;location.hash='#esyalar';
@@ -566,6 +625,7 @@ fetch('veri.json').then(r=>r.json()).then(j=>{
  const [y,m,g]=j.tarih.split('-');$('#tarih').textContent=`veriler ${+g}.${+m}.${y} tarihinde çekildi`;
  yelpaze();ciz();
  if(location.hash.startsWith(KH))linkAc();
+ fetch('haber.json').then(r=>r.json()).then(x=>{H=x;const g=gorunum();seritCiz();if(g==='g')gelismeCiz();else if(g==='k')kahramanCiz()}).catch(()=>{H=null;if(gorunum()==='g')gelismeCiz()});
 }).catch(()=>{$('#yuk').textContent='Veri yüklenemedi. Sayfayı yenileyin.'});
 }
 </script>

@@ -27,6 +27,14 @@ Bu dosya sitenin nasıl kurulduğunu, verinin nereden geldiğini ve alınan kara
 - Preact uygulaması, API `api-camp.honorofkings.com` (ör. `/api/herowiki/getallherobriefinfo`).
 - Eşya verisi oyun girişi istiyor. Bu yüzden eşyaların resmî Türkçe adları alınamadı.
 
+### Resmî haberler: honorofkings.com (Gelişmeler)
+- API: `POST https://hok-sg-community.playerinfinite.com/api/gpts.information_feeds_svr.InformationFeedsSvr/GetContentByLabel`. Başlıklar şart, yoksa liste boş döner: `Origin`/`Referer: https://www.honorofkings.com`, `x-areaid: tr`, `x-gameid: 9`, `x-language: tr`, `x-source: pc_web`.
+- Gövde: `{"language":["tr"],"gameid":"9","offset":0,"get_num":40,"ext_info_type_list":[0,1,2],"primary_label_id":"565","secondary_label_id":"<etiket>","content_class":0,"third_label_id":0}`.
+- Etiketler (`primary 565`): 572 tüm haberler, 573 yama notları (sunucu duyuruları da burada), 575 etkinlikler ("Yeni kahraman: …" haberleri), 600 duyuru.
+- Tam metin: `GetContentInfoById`, gövde `{"content_id","gameid":"9","language":"tr"}`; HTML, başında `<style>` var. Listedeki `content_part` yalnız ilk ~500 karakter.
+- Metinler resmî Türkçe. Kahraman adları bazen Türkçe: Flowborn = Çağılgan.
+- Alınanlar: yeni/gelecek kahraman ve yama/sezon notları. Sunucu bakım duyuruları yalnız tam metinde "Yeni kahraman" geçiyorsa alınır. Hile raporları ve etkinlikler alınmaz (kullanıcının kararı).
+
 ## Veriyi yeniden üretmek
 1. `python3 araclar/cek.py veri/` → resmî İngilizce kahraman verisi, Fandom kahramanları ve eşyaları, `veri/veri.json` ve `veri/ikon/`.
 2. `python3 araclar/cevir.py veri/veri.json` → eşya özellik ve pasiflerini Türkçeye çevirir. İngilizce asıl metin `*_en` alanlarında kalır.
@@ -36,6 +44,25 @@ Bu dosya sitenin nasıl kurulduğunu, verinin nereden geldiğini ve alınan kara
 6. `python3 araclar/sayac.py veri.json` → wiki'deki sayaçlar (`sayac`).
 
 Sıra önemli: 4 ve 5, 2'nin çıktısı üzerinde çalışır.
+
+Not: `veri/veri.json` (ham) ile sitedeki `veri.json` biçimi arasındaki dönüşüm (Türkçe sınıf/koridor, WebP ikonlar, `benim`) ilk sürümde elle yapıldı; betiği yok. Yeni kahraman bu yüzden bütün akışla değil `kahraman_ekle.py` ile eklenir.
+
+Ortak yardımcılar (`al`, `wikitext`, `infobox`) ve sözlükler (`UZ`, `BOLGE`, `KORIDOR`, `bas`) `araclar/ortak.py` içinde.
+
+### Gelişmeler ve yeni kahraman
+1. `python3 araclar/haber.py` → `haber.json`'da olmayan uygun haberler (metinleri `veri/haber/<id>.txt`) ve rehberde olmayan kahramanlar. 120 günden eski haberlere bakmaz (`HABER_GUN` ile değişir).
+2. Haberin metni okunur, `haber.json`'a kayıt elle (ya da haftalık görevle) yazılır. Bakılıp alınmayan haberin kimliği `atlanan` listesine eklenir, bir daha çıkmaz.
+3. `python3 araclar/kahraman_ekle.py veri.json` → yeni kahramanı sitenin biçiminde ekler (resmî TR/EN metin, Fandom koridor/uzmanlık/yetenek, 176 px WebP ikon). Bilinmeyen koridor ya da uzmanlıkta durur; değer `ortak.py`'ye eklenir. Wiki sayfası henüz yoksa koridor ve yetenek boş kalır.
+4. `python3 araclar/sayac.py veri.json`.
+
+## haber.json biçimi
+- `guncel`: son kontrol tarihi (sayfada "Son kontrol" olarak görünür, her pazar güncellenir).
+- `haber[]`: `id` (resmî `content_id`), `tarih`, `tur` (`kahraman` | `yama`), `baslik`, `madde[]` (resmî metinden 2–5 kısa, olgusal madde), `kahraman[]` (sitedeki `ad` ile; rehberde yoksa sayfada "Yakında" yazar), `url` (resmî Türkçe haber). Yeniden eskiye sıralı.
+- `atlanan[]`: bakılıp alınmayan haber kimlikleri.
+
+## Haftalık görev
+- Claude masaüstü uygulamasında yerel zamanlanmış görev: `honor-gelismeler`, her pazar 20:00. Uygulama kapalıysa açılınca çalışır.
+- Haberleri ve kahraman listesini kontrol eder, `haber.json`/`veri.json`'u günceller, `araclar/ekran.js` denetimi temizse commit atıp push eder. Denetim başarısızsa push etmez.
 
 ## veri.json biçimi
 - `kahraman[]`: `no, ad, unvan, sinif[], bolge, yer, soz, ozet, tur, boy, kimlik, kostum[], koridor[], uzman, yetenek[], fandom, ikon, benim` ve `*_en` yedekleri. `benim`, kanalda oynanan kahramanları işaretler; bunlar başlıktaki yelpazede görünür.
@@ -55,7 +82,7 @@ Sıra önemli: 4 ve 5, 2'nin çıktısı üzerinde çalışır.
 
 ## Sayfayı denetlemek
 - Yerelde sunucu: `python3 -m http.server 8765`.
-- `node araclar/ekran.js` masaüstü (1380 px) ve telefon (390 px) ekran görüntüleri alır. Sayfa hatalarını ve yatay taşmayı (`scrollWidth`) yazdırır. Playwright gerekir.
+- `node araclar/ekran.js [klasör]` masaüstü (1380 px) ve telefon (390 px) ekran görüntüleri alır (`ekran-*.png`). Sayfa hatası, yatay taşma ya da sığmayan sekme varsa 1 koduyla çıkar. Bir kez `cd araclar && npm install` gerekir (`playwright-core`); tarayıcı olarak `~/.cache/ms-playwright` altındaki Chromium kullanılır.
 
 ## Geçmiş
 - 2026-12-08: İlk sürüm. 113 kahraman ve 132 eşya; arama ve süzgeçler. Eşya özellikleri ve pasifleri Türkçeye çevrildi.
@@ -64,4 +91,5 @@ Sıra önemli: 4 ve 5, 2'nin çıktısı üzerinde çalışır.
 - 2026-12-09: Site `gangrayt/honorwebsite` deposuna taşındı. Yayın: GitHub Pages, `main` dalı, kök klasör.
 - 2026-12-10: Kanal adı ve adresi GANGRA YOUTUBE / `@GANGRAYOUTUBE` olarak düzeltildi; Instagram ve TikTok bağlantıları eklendi. Kahraman bağlantıları (`#kahraman/<ad>`), ayrıntıda önceki/sonraki ve bağlantı kopyalama, `/` ile arama, paylaşım önizlemesi (açıklama, `og:` etiketleri, `og.jpg`).
 - 2026-12-10: Sayaçlar sayfası: wiki sayaçları (`araclar/sayac.py`), sınıfa göre eşya dizilimi, karşı eşyalar, kanal dizilimi alanı. Telefonda dört sekme sığsın diye sekmeler içerik genişliğine göre paylaşılıyor.
+- 2026-12-10: Gelişmeler: ana sayfada "Son gelişmeler" şeridi, Gelişmeler sekmesi, son 30 günde haberi çıkan kahramanlara "Yeni" rozeti. `haber.json`, `araclar/haber.py`, `araclar/kahraman_ekle.py`, `araclar/ortak.py`. `ekran.js` artık `playwright-core` ile çalışıyor ve sorunda hata koduyla çıkıyor. Her pazar 20:00 kontrol eden görev kuruldu.
 - Not: Claude uygulamasının tarayıcı paneli gizliyken dialog `close` olayı gecikiyor; davranış denetimi görünür bir tarayıcıda (Playwright) yapılmalı.

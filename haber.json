@@ -1,0 +1,47 @@
+{
+ "guncel": "2026-12-10",
+ "haber": [
+  {
+   "id": "34bf25a1ab8fea404cabdccae57d6801cb0f",
+   "tarih": "2026-10-20",
+   "tur": "kahraman",
+   "baslik": "Yeni kahraman Dunshan çıktı",
+   "madde": [
+    "21 Ekim sunucu güncellemesiyle yeni destek kahramanı Dunshan oyuna geldi.",
+    "Takım arkadaşlarını taşıyıp savaşa hücum edebiliyor, kulelerle birleşip onları tamir edebiliyor.",
+    "Güçlenenler: Sun Ce, Yuhuan, Lady Sun ve Arke. Düzenlenenler: Zilong, Lian Po ve Dun."
+   ],
+   "kahraman": ["Dunshan"],
+   "url": "https://www.honorofkings.com/tr/news-detail.html?from=2&tid=0&sid=572&pid=0&father_content_id=34bf25a1ab8fea404cabdccae57d6801cb0f&content_id=34bf25a1ab8fea404cabdccae57d6801cb0f"
+  },
+  {
+   "id": "1b3d92baa9f41a405ca9df3a829db537998b",
+   "tarih": "2026-09-22",
+   "tur": "yama",
+   "baslik": "16. Sezon: Kesişim Noktası yama notları",
+   "madde": [
+    "16. Sezon 23 Eylül'de başladı.",
+    "Yeni kahraman Çağılgan (Flowborn) suikastçı ve gezgin biçimleriyle geldi; Wang Wei'nin çıkış tarihi 8 Ekim olarak duyuruldu.",
+    "Yeni ortak yetenek Akış Durumu: bütün yeteneklerin bekleme süresini %50 azaltır ve sınıfa göre bir Akış silahı çağırır.",
+    "Kule koruması güçlendi: kule altına dalan her ek düşman kahramanla hasar azaltma artıyor.",
+    "Güçlenenler: Da Qiao, Chano ve Ukyo Tachibana. Mekanik iyileştirme: Luara, Çağılgan (Büyücü) ve Umbrosa."
+   ],
+   "kahraman": ["Flowborn", "Wang Wei"],
+   "url": "https://www.honorofkings.com/tr/news-detail.html?from=2&tid=0&sid=572&pid=0&father_content_id=1b3d92baa9f41a405ca9df3a829db537998b&content_id=1b3d92baa9f41a405ca9df3a829db537998b"
+  },
+  {
+   "id": "a4b6dc0fadb1ba4c70aac8aab3811c662b6a",
+   "tarih": "2026-07-29",
+   "tur": "yama",
+   "baslik": "15.a Sezonu yama notları",
+   "madde": [
+    "15.a sezon ortası sürümü 30 Temmuz'da geldi.",
+    "Mekanik yükseltme: Zilong, Arthur, Ao'yin, Yang Jian ve Li Bai.",
+    "Güçlenenler: Cai Yan ve Wuyan. Düzenlenenler: Lian Po, Dun ve Zhuangzi."
+   ],
+   "kahraman": [],
+   "url": "https://www.honorofkings.com/tr/news-detail.html?from=2&tid=0&sid=572&pid=0&father_content_id=a4b6dc0fadb1ba4c70aac8aab3811c662b6a&content_id=a4b6dc0fadb1ba4c70aac8aab3811c662b6a"
+  }
+ ],
+ "atlanan": []
+}
