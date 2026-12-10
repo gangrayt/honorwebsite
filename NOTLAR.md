@@ -104,5 +104,5 @@ Zamanlanmış görev yok; kullanıcı "gelişmeleri kontrol et" deyince yapılı
 - 2026-12-10: Gelişmeler: ana sayfada "Son gelişmeler" şeridi, Gelişmeler sekmesi, son 30 günde haberi çıkan kahramanlara "Yeni" rozeti. `haber.json`, `araclar/haber.py`, `araclar/kahraman_ekle.py`, `araclar/ortak.py`. `ekran.js` artık `playwright-core` ile çalışıyor ve sorunda hata koduyla çıkıyor. Kontrol kullanıcı isteyince yapılır; zamanlanmış görev yok.
 - 2026-12-10: "Sayaçlar" sekmesinin adı "Strateji" oldu (kullanıcı istedi); adresler `#strateji/<ad>`, eskiler yönleniyor.
 - 2026-12-10: Eşyalara oyundaki simgeleri eklendi (wiki, `araclar/esya_ikon.py`): eşya kartları, tarif düğmeleri ve Strateji sayfasındaki dizilimler.
-- 2026-12-10: GoatCounter ziyaretçi sayacı eklendi (kod bekleniyor, şimdilik kapalı).
+- 2026-12-10: GoatCounter ziyaretçi sayacı eklendi; hesap kodu `gangra`, panel https://gangra.goatcounter.com.
 - Not: Claude uygulamasının tarayıcı paneli gizliyken dialog `close` olayı gecikiyor; davranış denetimi görünür bir tarayıcıda (Playwright) yapılmalı.
