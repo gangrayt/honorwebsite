@@ -87,6 +87,7 @@ Zamanlanmış görev yok; kullanıcı "gelişmeleri kontrol et" deyince yapılı
 - Ayrıntı penceresinde önceki/sonraki (düğme ya da ← →) ızgarada görünen sırayı izler; kahraman süzgeçte yoksa bütün listeyi. `/` tuşu aramaya gider.
 - Strateji sayfası (`#strateji`, kahraman için `#strateji/<ad>`; ilk adı "Sayaçlar"dı, eski `#sayaclar` ve `#sayac/<ad>` adresleri yeni adrese yönlenir): güçlü olduğu, zayıf olduğu, iyi anlaştığı; sınıfa göre genel eşya dizilimi (`DIZILIM`), rakipteyse alınabilecek eşyalar (`KARSI`, gerekçeler yalnız verideki değerlere dayanır), kanalda oynananlar için kanal dizilimi (`KANAL`, şimdilik boş, "yakında" yazar). Hepsi `index.html` içinde. Dizilim kahramanın ilk sınıfına göre; Flowborn "Her sınıf" olduğu için ona örnek sınıflar gösterilir.
 - Kanal dizilimi eklemek: `KANAL` içine `'Arli':{dizilim:['Boots of Dexterity',...],not:'...'}`. Eşya adları İngilizce (`esya[].ad`).
+- Ziyaretçi sayacı: GoatCounter (çerezsiz, ücretsiz). `index.html` sonundaki `GC` sabiti hesap kodudur (boşsa sayaç kapalı); panel `https://<GC>.goatcounter.com`, yalnız kullanıcı görür. Her görünüm ve kahraman penceresi `yol + #adres` olarak ayrı sayılır; yerelde (localhost) sayılmaz.
 - Paylaşım önizlemesi `og.jpg` (1200×630, afişin ortasından kırpıldı). Site adresi değişirse `index.html` başındaki `og:` ve `canonical` adresleri de değişmeli.
 
 ## Sayfayı denetlemek
@@ -103,4 +104,5 @@ Zamanlanmış görev yok; kullanıcı "gelişmeleri kontrol et" deyince yapılı
 - 2026-12-10: Gelişmeler: ana sayfada "Son gelişmeler" şeridi, Gelişmeler sekmesi, son 30 günde haberi çıkan kahramanlara "Yeni" rozeti. `haber.json`, `araclar/haber.py`, `araclar/kahraman_ekle.py`, `araclar/ortak.py`. `ekran.js` artık `playwright-core` ile çalışıyor ve sorunda hata koduyla çıkıyor. Kontrol kullanıcı isteyince yapılır; zamanlanmış görev yok.
 - 2026-12-10: "Sayaçlar" sekmesinin adı "Strateji" oldu (kullanıcı istedi); adresler `#strateji/<ad>`, eskiler yönleniyor.
 - 2026-12-10: Eşyalara oyundaki simgeleri eklendi (wiki, `araclar/esya_ikon.py`): eşya kartları, tarif düğmeleri ve Strateji sayfasındaki dizilimler.
+- 2026-12-10: GoatCounter ziyaretçi sayacı eklendi (kod bekleniyor, şimdilik kapalı).
 - Not: Claude uygulamasının tarayıcı paneli gizliyken dialog `close` olayı gecikiyor; davranış denetimi görünür bir tarayıcıda (Playwright) yapılmalı.

@@ -323,7 +323,7 @@ footer .wm{height:18px;margin-bottom:12px}
 
 <footer class="wrap">
  <svg class="wm" viewBox="-6 -6 817 112" role="img" aria-label="GANGRA"><use href="#logo"/></svg>
- <div>Kahraman bilgileri ve görseller Honor of Kings'in resmî sitesinden (<a href="https://world.honorofkings.com/ipworld/en/champion.html">world.honorofkings.com</a>), koridor, uzmanlık ve yetenek adları ile eşyalar ve eşya simgeleri topluluk wiki'sinden (<a href="https://honor-of-kings.fandom.com/wiki/Items">honor-of-kings.fandom.com</a>, CC BY-SA) alındı; <span id="tarih"></span>. Kahramanların hikâyesi, sözü, kimliği ve kostüm adları resmî sitenin Türkçe metnidir. Eşyaların Türkçe adları ve açıklamaları wiki'deki İngilizce metinden çevrildi; oyundaki Türkçe adlar farklı olabilir, bu yüzden İngilizce adı da yazılıdır. Değerler yamalarla değişebilir, oyunda doğrulayın. Görseller oyunun yapımcısına aittir. Bu site oyunun yapımcısıyla bağlantılı olmayan bir hayran yapımıdır.</div>
+ <div>Kahraman bilgileri ve görseller Honor of Kings'in resmî sitesinden (<a href="https://world.honorofkings.com/ipworld/en/champion.html">world.honorofkings.com</a>), koridor, uzmanlık ve yetenek adları ile eşyalar ve eşya simgeleri topluluk wiki'sinden (<a href="https://honor-of-kings.fandom.com/wiki/Items">honor-of-kings.fandom.com</a>, CC BY-SA) alındı; <span id="tarih"></span>. Kahramanların hikâyesi, sözü, kimliği ve kostüm adları resmî sitenin Türkçe metnidir. Eşyaların Türkçe adları ve açıklamaları wiki'deki İngilizce metinden çevrildi; oyundaki Türkçe adlar farklı olabilir, bu yüzden İngilizce adı da yazılıdır. Değerler yamalarla değişebilir, oyunda doğrulayın. Görseller oyunun yapımcısına aittir. Bu site oyunun yapımcısıyla bağlantılı olmayan bir hayran yapımıdır. Ziyaretler çerez kullanmayan GoatCounter ile sayılır; kişisel veri tutulmaz.</div>
 </footer>
 
 <script>
@@ -473,6 +473,7 @@ function detay(no,odak){
  dl.scrollTop=0;
  const hedef=KH+slug(h);
  if(location.hash!==hedef){if(location.hash.startsWith(KH))history.replaceState(null,'',hedef);else{history.pushState(null,'',hedef);itildi=true}}
+ ziyaret();
  if(!dl.open)dl.showModal?dl.showModal():dl.setAttribute('open','');
  $('#kapat').onclick=()=>dl.close();
  $('#paylas').onclick=async ev=>{
@@ -630,6 +631,21 @@ addEventListener('keydown',ev=>{
  if(ev.key!=='/'||ev.ctrlKey||ev.metaKey||$('#dlg').open||/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName))return;
  const a=$('#anaKap').hidden?$('#sayacKap').hidden?null:$('#sara'):$('#ara');if(a){ev.preventDefault();a.focus()}
 });
+// Ziyaretçi sayacı: GoatCounter (çerezsiz, kişisel veri tutmaz). Sayılar yalnız panelde görünür: https://<GC>.goatcounter.com
+// Her görünüm ve kahraman penceresi ayrı sayılır (yol + #adres). GC boşsa ya da yerelde açıldıysa hiçbir şey yapılmaz.
+const GC='';
+let sonSayilan='';
+function ziyaret(){
+ const yol=location.pathname+(location.hash||'#kahramanlar');
+ if(yol===sonSayilan||!window.goatcounter?.count)return;
+ sonSayilan=yol;window.goatcounter.count({path:yol,title:document.title});
+}
+if(GC&&!/^(localhost|127\.|\[::1\])/.test(location.hostname)){
+ window.goatcounter={no_onload:true};
+ const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';
+ sc.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;sc.onload=ziyaret;document.head.appendChild(sc);
+ addEventListener('hashchange',()=>setTimeout(ziyaret,0));
+}
 fetch('veri.json').then(r=>r.json()).then(j=>{
  V=j;$('#sK').firstChild.textContent=j.kahraman.length+' ';$('#sE').firstChild.textContent=j.esya.length+' ';
  const [y,m,g]=j.tarih.split('-');$('#tarih').textContent=`veriler ${+g}.${+m}.${y} tarihinde çekildi`;
