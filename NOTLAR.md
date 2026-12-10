@@ -17,6 +17,7 @@ Bu dosya sitenin nasıl kurulduğunu, verinin nereden geldiğini ve alınan kara
 - Sayfa metni: `api.php?action=parse&page=<Sayfa_adı>&prop=wikitext&format=json`.
 - `Infobox hero`: `lane` (koridor), uzmanlık, yetenek adları.
 - `Infobox item`: `class`, `level`, `effect` (özellik ve pasif), `price`, `recipe`. 2026-12-08'de 132 eşya vardı.
+- Eşya simgeleri: `Infobox item` içindeki `image1` dosyası (oyundaki simge, çoğu 87×87 PNG). 2026-12-10'da 132 eşyanın hepsinde vardı.
 - Eşya kategorileri: `Physical items`, `Magical items`, `Defense items`, `Movement items`, `Jungling items`, `Roaming items`.
 - Seviye kategorileri: `Novice`, `Intermediate`, `Advanced`, `Enchanted items`.
 - Sayaçlar: kahraman sayfasındaki "Partners and Counters" bölümü (`Best Partner`, `Strong Against`, `Weak Against` galerileri). 2026-12-10'da yalnız 20 kahramanda dolu; ters yönler sayılınca 69 kahramanda en az bir bilgi çıkıyor. Bazı bağlantılar eski adları kullanıyor (Prince of Lanling → Gao Changgong, Princess Frost → Wang Zhaojun); `sayac.py` içindeki `ESKI` sözlüğü.
@@ -42,6 +43,7 @@ Bu dosya sitenin nasıl kurulduğunu, verinin nereden geldiğini ve alınan kara
 4. `python3 araclar/kahraman_tr.py veri.json veri/tr.json` → Türkçe hikâye, söz, kimlik, yer, tür, bölge ve kostümleri ekler. Fandom uzmanlıklarını çevirir (`UZ` sözlüğü).
 5. `python3 araclar/esya_tr.py veri.json` → eşya Türkçe adı (`ad_tr`, `AD` sözlüğü) ve "ne işe yarar" cümlesi (`ne`).
 6. `python3 araclar/sayac.py veri.json` → wiki'deki sayaçlar (`sayac`).
+7. `python3 araclar/esya_ikon.py veri.json` → eşya simgeleri `esya/<ad>.webp` (96 px) ve `esya[].ikon`. Simgesi olan eşyayı yeniden indirmez.
 
 Sıra önemli: 4 ve 5, 2'nin çıktısı üzerinde çalışır.
 
@@ -72,7 +74,7 @@ Zamanlanmış görev yok; kullanıcı "gelişmeleri kontrol et" deyince yapılı
 
 ## veri.json biçimi
 - `kahraman[]`: `no, ad, unvan, sinif[], bolge, yer, soz, ozet, tur, boy, kimlik, kostum[], koridor[], uzman, yetenek[], fandom, ikon, benim` ve `*_en` yedekleri. `benim`, kanalda oynanan kahramanları işaretler; bunlar başlıktaki yelpazede görünür.
-- `esya[]`: `ad, ad_tr, ne, kat, sev, fiyat, ozellik, pasif, ozellik_en, pasif_en, tarif[]`. `tarif` İngilizce adla tutulur, sayfa Türkçe adı gösterir.
+- `esya[]`: `ad, ad_tr, ne, kat, sev, fiyat, ozellik, pasif, ozellik_en, pasif_en, tarif[], ikon`. Sayfa simgenin çevresine kategori renginde halka çizer; simge yoksa eski rozet çıkar. `tarif` İngilizce adla tutulur, sayfa Türkçe adı gösterir.
 
 ## Kararlar
 - Yayın adresi: https://gangrayt.github.io/honorwebsite/ (GitHub deposunun açıklamasında ve README'nin başında da yazıyor).
@@ -100,4 +102,5 @@ Zamanlanmış görev yok; kullanıcı "gelişmeleri kontrol et" deyince yapılı
 - 2026-12-10: Sayaçlar sayfası: wiki sayaçları (`araclar/sayac.py`), sınıfa göre eşya dizilimi, karşı eşyalar, kanal dizilimi alanı. Telefonda dört sekme sığsın diye sekmeler içerik genişliğine göre paylaşılıyor.
 - 2026-12-10: Gelişmeler: ana sayfada "Son gelişmeler" şeridi, Gelişmeler sekmesi, son 30 günde haberi çıkan kahramanlara "Yeni" rozeti. `haber.json`, `araclar/haber.py`, `araclar/kahraman_ekle.py`, `araclar/ortak.py`. `ekran.js` artık `playwright-core` ile çalışıyor ve sorunda hata koduyla çıkıyor. Kontrol kullanıcı isteyince yapılır; zamanlanmış görev yok.
 - 2026-12-10: "Sayaçlar" sekmesinin adı "Strateji" oldu (kullanıcı istedi); adresler `#strateji/<ad>`, eskiler yönleniyor.
+- 2026-12-10: Eşyalara oyundaki simgeleri eklendi (wiki, `araclar/esya_ikon.py`): eşya kartları, tarif düğmeleri ve Strateji sayfasındaki dizilimler.
 - Not: Claude uygulamasının tarayıcı paneli gizliyken dialog `close` olayı gecikiyor; davranış denetimi görünür bir tarayıcıda (Playwright) yapılmalı.

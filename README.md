@@ -13,6 +13,7 @@ Honor of Kings için Türkçe kahraman ve eşya rehberi: 113 kahraman (sınıf, 
 | `veri.json` | Kahraman ve eşya verisi |
 | `haber.json` | Gelişmeler: yeni kahraman ve yama haberlerinin özetleri |
 | `ikon/` | Kahraman portreleri (176 piksel, WebP) |
+| `esya/` | Eşya simgeleri (96 piksel, WebP; topluluk wiki'sinden) |
 | `banner.webp`, `profil.webp` | Kanalın afişi ve simgesi (kanalın kendi görsellerinden) |
 | `og.jpg` | Bağlantı paylaşılınca görünen önizleme görseli (afişten) |
 | `araclar/cek.py` | Veriyi kaynaklardan çeker |
@@ -21,6 +22,7 @@ Honor of Kings için Türkçe kahraman ve eşya rehberi: 113 kahraman (sınıf, 
 | `araclar/haber.py` | Resmî Türkçe haberlerde yeni kahraman ve yama notu arar |
 | `araclar/kahraman_ekle.py` | Oyuna yeni gelen kahramanı `veri.json`'a ekler |
 | `araclar/ortak.py` | Betiklerin ortak yardımcıları ve sözlükleri |
+| `araclar/esya_ikon.py` | Eşya simgelerini wiki'den indirir |
 | `araclar/sayac.py` | Wiki'deki kahraman sayaçlarını `veri.json`'a ekler |
 | `araclar/ekran.js` | Ekran görüntüsüyle görünüm denetimi |
 | `NOTLAR.md` | Veri alanları, betiklerin sırası ve kararlar |
@@ -31,7 +33,7 @@ Honor of Kings için Türkçe kahraman ve eşya rehberi: 113 kahraman (sınıf, 
 ## Kaynaklar
 - Gelişmeler: resmî Türkçe haberler, [honorofkings.com/tr](https://www.honorofkings.com/tr/news-list.html).
 - Kahraman bilgileri ve görseller: Honor of Kings'in resmî sitesi, [world.honorofkings.com](https://world.honorofkings.com/ipworld/en/champion.html). Görseller oyunun yapımcısına (TiMi / Level Infinite) aittir.
-- Koridor, uzmanlık, yetenek adları ve eşyalar: [Honor of Kings Fandom wiki](https://honor-of-kings.fandom.com/), CC BY-SA lisanslı. Eşya metinleri bu wiki'den çevrildi.
+- Koridor, uzmanlık, yetenek adları, eşyalar ve eşya simgeleri: [Honor of Kings Fandom wiki](https://honor-of-kings.fandom.com/), CC BY-SA lisanslı. Eşya metinleri bu wiki'den çevrildi.
 - Veriler 2026-12-08'de çekildi. Wiki'deki değerler yamalarla eskiyebilir.
 
 Bu site oyunun yapımcısıyla bağlantılı değildir; hayran yapımıdır.
