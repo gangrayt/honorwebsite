@@ -12,7 +12,7 @@ function tarayici(){
  throw new Error('Chromium bulunamadı (~/.cache/ms-playwright).');
 }
 const U='http://127.0.0.1:8765/',CIKTI=process.argv[2]||'.';
-const GORUNUM=['kahramanlar','esyalar','sayaclar','sayac/arli','gelismeler','hakkinda'];
+const GORUNUM=['kahramanlar','esyalar','strateji','strateji/arli','sayac/kui','gelismeler','hakkinda'];
 (async()=>{
  const b=await chromium.launch({executablePath:tarayici()});const sorun=[];
  for(const [w,h,n] of [[1380,900,'D'],[390,844,'M']]){

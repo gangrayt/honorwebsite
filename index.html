@@ -246,7 +246,7 @@ footer .wm{height:18px;margin-bottom:12px}
  <div class="sekme">
   <a href="#kahramanlar" id="tK">Kahramanlar</a>
   <a href="#esyalar" id="tE">Eşyalar</a>
-  <a href="#sayaclar" id="tS">Sayaçlar</a>
+  <a href="#strateji" id="tS">Strateji</a>
   <a href="#gelismeler" id="tG">Gelişmeler</a>
   <a href="#hakkinda" id="tH">Kanal</a>
  </div>
@@ -271,12 +271,12 @@ footer .wm{height:18px;margin-bottom:12px}
 
 <section class="wrap" id="sayacKap" hidden aria-labelledby="sB">
  <div class="sbas">
-  <h1 id="sB">Sayaçlar ve <b>eşyalar</b></h1>
+  <h1 id="sB">Kahraman <b>stratejisi</b></h1>
   <p>Bir kahraman seç: kime karşı güçlü, kime karşı zayıf, kimle iyi anlaşır ve hangi eşyaları alabilir.</p>
  </div>
  <div class="sduzen">
   <aside class="secici" aria-label="Kahraman seç">
-   <input class="ara" id="sara" type="search" placeholder="Kahraman ara…" aria-label="Sayaç için kahraman ara">
+   <input class="ara" id="sara" type="search" placeholder="Kahraman ara…" aria-label="Strateji için kahraman ara">
    <div class="sliste" id="sliste"></div>
    <p class="sacik"><i></i> Sayaç bilgisi olan kahraman</p>
   </aside>
@@ -336,7 +336,9 @@ let V=null;
 const d={ara:'',sinif:null,kor:null,benim:false,kat:null,sev:null,sira:'kat',en:false};
 try{Object.assign(d,JSON.parse(localStorage.getItem('hok-filtre')||'{}'));d.ara=''}catch(e){}
 const sakla=()=>{try{localStorage.setItem('hok-filtre',JSON.stringify(d))}catch(e){}};
-const gorunum=()=>location.hash==='#hakkinda'?'h':location.hash==='#esyalar'?'e':location.hash==='#gelismeler'?'g':location.hash==='#sayaclar'||location.hash.startsWith('#sayac/')?'s':'k';
+const gorunum=()=>location.hash==='#hakkinda'?'h':location.hash==='#esyalar'?'e':location.hash==='#gelismeler'?'g':location.hash==='#strateji'||location.hash.startsWith('#strateji/')?'s':'k';
+// Eski adresler (Sayaçlar sayfası): #sayaclar ve #sayac/<ad> yeni adrese çevrilir.
+const eskiAdres=()=>{const h=location.hash;if(h==='#sayaclar')history.replaceState(null,'','#strateji');else if(h.startsWith('#sayac/'))history.replaceState(null,'','#strateji/'+h.slice(7))};
 // Kahraman bağlantısı: #kahraman/<ad>, ör. #kahraman/luban-no-7. Video açıklamalarına konur.
 const KH='#kahraman/';
 const slug=h=>h.ad.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -348,7 +350,7 @@ const TUR={kahraman:['k','Yeni kahraman'],yama:['y','Yama']};
 const trTarih=t=>new Date(t+'T12:00:00').toLocaleDateString('tr',{day:'numeric',month:'long',year:'numeric'});
 // Son 30 günde bir haberde geçen kahramanlar kartta "Yeni" rozetiyle görünür.
 const yeniler=()=>new Set((H?.haber||[]).filter(x=>Date.now()-new Date(x.tarih+'T12:00:00')<30*864e5).flatMap(x=>x.kahraman||[]));
-// Sayaç sayfası: #sayac/<ad>. Önerilen dizilim kahramanın ilk sınıfına göre seçilir (genel öneri, kahramana özel değil).
+// Strateji sayfası: #strateji/<ad>. Önerilen dizilim kahramanın ilk sınıfına göre seçilir (genel öneri, kahramana özel değil).
 // Adlar veri.json'daki İngilizce eşya adlarıdır (esya[].ad).
 const DIZILIM={
  'Nişancı':['Boots of Dexterity','Shadow Ripper','Daybreaker','Eternity Blade','Doomsday','Sky Dome'],
@@ -459,7 +461,7 @@ function detay(no,odak){
    ${h.kostum.length?`<h4>Kostümler</h4><div>${h.kostum.map(y=>`<span class="etiket">${esc(y)}</span>`).join('')}</div>`:''}
    ${h.ozet?`<h4>Hikâye</h4><p class="ozet">${esc(h.ozet)}</p>`:''}
    <h4>Kaynaklar</h4><p class="ozet"><a href="https://world.honorofkings.com/zlkdatasys/ip/hero/en/${esc(h.no)}.html">Resmî sayfa</a>${h.fandom?` · <a href="https://honor-of-kings.fandom.com/wiki/${esc(encodeURIComponent(h.fandom.replace(/ /g,'_')))}">Fandom</a>`:''}</p>
-   <button class="paylas" id="paylas">🔗 Bağlantıyı kopyala</button> <a class="dtyb" href="#sayac/${esc(slug(h))}">Sayaçlar ve eşyalar →</a>
+   <button class="paylas" id="paylas">🔗 Bağlantıyı kopyala</button> <a class="dtyb" href="#strateji/${esc(slug(h))}">Strateji ve eşyalar →</a>
   </div></div>`;
  dl.scrollTop=0;
  const hedef=KH+slug(h);
@@ -486,7 +488,7 @@ function yelpaze(){
 }
 function hcip(ad){
  const h=V.kahraman.find(x=>x.ad===ad);if(!h)return '';
- return `<a class="hc" href="#sayac/${esc(slug(h))}">${h.ikon?`<img src="${esc(h.ikon)}" alt="" loading="lazy">`:''}<span>${esc(h.ad)}</span></a>`;
+ return `<a class="hc" href="#strateji/${esc(slug(h))}">${h.ikon?`<img src="${esc(h.ikon)}" alt="" loading="lazy">`:''}<span>${esc(h.ad)}</span></a>`;
 }
 // Wiki'nin yazdığı sayaçlar ve ters yönleri: A, B'ye karşı güçlüyse B, A'ya karşı zayıftır.
 function sayaclar(h){
@@ -505,7 +507,7 @@ function secimCiz(){
  const q=$('#sara').value.toLocaleLowerCase('tr'),sec=secili();
  const ls=$('#sliste'),ust=ls.scrollTop,sol=ls.scrollLeft;
  const L=[...V.kahraman].sort(sirala).filter(h=>!q||[h.ad,h.unvan,...h.sinif].join(' ').toLocaleLowerCase('tr').includes(q));
- $('#sliste').innerHTML=L.map(h=>`<a class="sk" href="#sayac/${esc(slug(h))}"${sec===h?' aria-current="true"':''}>${h.ikon?`<img src="${esc(h.ikon)}" alt="" loading="lazy">`:''}<span>${esc(h.ad)}</span>${sayacVar(h)?'<i title="Sayaç bilgisi var"></i>':''}</a>`).join('')||'<p class="alt2">Kahraman bulunamadı.</p>';
+ $('#sliste').innerHTML=L.map(h=>`<a class="sk" href="#strateji/${esc(slug(h))}"${sec===h?' aria-current="true"':''}>${h.ikon?`<img src="${esc(h.ikon)}" alt="" loading="lazy">`:''}<span>${esc(h.ad)}</span>${sayacVar(h)?'<i title="Sayaç bilgisi var"></i>':''}</a>`).join('')||'<p class="alt2">Kahraman bulunamadı.</p>';
  ls.scrollTop=ust;ls.scrollLeft=sol;
 }
 // Seçili kahramanı listenin görünen kısmına getirir (sayfayı kaydırmadan).
@@ -515,8 +517,8 @@ function seciliGoster(){
  ls.scrollLeft=c.offsetLeft-ls.offsetLeft-ls.clientWidth/2+c.offsetWidth/2;
 }
 function secili(){
- if(!location.hash.startsWith('#sayac/'))return null;
- const s=decodeURIComponent(location.hash.slice(7)).toLowerCase();
+ if(!location.hash.startsWith('#strateji/'))return null;
+ const s=decodeURIComponent(location.hash.slice(10)).toLowerCase();
  return V.kahraman.find(x=>slug(x)===s)||null;
 }
 function sayacCiz(){
@@ -546,7 +548,7 @@ function sayacCiz(){
  ${h.benim?`<div class="kanalb"><h3>★ Kanal dizilimi</h3>${kn?`${kn.not?`<p>${esc(kn.not)}</p>`:''}<ol class="dizi">${kn.dizilim.map(a=>esyaKart(a)).join('')}</ol>`:'<p>Bu kahraman kanalda oynanıyor. Kanalın kendi eşya dizilimi yakında eklenecek.</p>'}</div>`:''}
  <div class="sbolum"><h3>Önerilen eşyalar</h3>${D.length?`<p>${esc(sinif)} sınıfı için genel bir başlangıç dizilimi; kahramana özel değil. Maça göre değiştir.</p>
   <ol class="dizi">${D.map(a=>esyaKart(a)).join('')}</ol>
-  <p class="toplam">Toplam: <b>${toplam.toLocaleString('tr')}</b> altın</p>`:`<p>${esc(h.ad)} her sınıfta oynanabiliyor; oynadığın role uygun bir sınıfın dizilimine bak, ör. ${['Nişancı','Büyücü','Tank'].map(c=>{const x=V.kahraman.find(k=>k.sinif[0]===c&&k.benim)||V.kahraman.find(k=>k.sinif[0]===c);return x?`<a href="#sayac/${esc(slug(x))}">${esc(c)} (${esc(x.ad)})</a>`:''}).join(', ')}.</p>`}
+  <p class="toplam">Toplam: <b>${toplam.toLocaleString('tr')}</b> altın</p>`:`<p>${esc(h.ad)} her sınıfta oynanabiliyor; oynadığın role uygun bir sınıfın dizilimine bak, ör. ${['Nişancı','Büyücü','Tank'].map(c=>{const x=V.kahraman.find(k=>k.sinif[0]===c&&k.benim)||V.kahraman.find(k=>k.sinif[0]===c);return x?`<a href="#strateji/${esc(slug(x))}">${esc(c)} (${esc(x.ad)})</a>`:''}).join(', ')}.</p>`}
   ${notlar.length?`<ul class="notlar">${notlar.map(n=>`<li>${n}</li>`).join('')}</ul>`:''}
  </div>
  ${KS.length?`<div class="sbolum"><h3>${esc(h.ad)} rakipteyse</h3><p>Karşı takımda ${esc(h.ad)} varsa alınabilecek eşyalar.</p><ol class="dizi">${KS.map(([a,g])=>esyaKart(a,g)).join('')}</ol></div>`:''}
@@ -609,6 +611,7 @@ $('#dlg').addEventListener('close',()=>{
  if(itildi){itildi=false;history.back()}else history.replaceState(null,'','#kahramanlar');
 });
 addEventListener('hashchange',()=>{
+ eskiAdres();
  if(!V)return;
  if(gorunum()!==sonG){d.ara='';ciz()}
  else if(sonG==='s'){sayacCiz();if(innerWidth<=860)$('#spanel').scrollIntoView({block:'start'})}
@@ -623,7 +626,7 @@ addEventListener('keydown',ev=>{
 fetch('veri.json').then(r=>r.json()).then(j=>{
  V=j;$('#sK').firstChild.textContent=j.kahraman.length+' ';$('#sE').firstChild.textContent=j.esya.length+' ';
  const [y,m,g]=j.tarih.split('-');$('#tarih').textContent=`veriler ${+g}.${+m}.${y} tarihinde çekildi`;
- yelpaze();ciz();
+ eskiAdres();yelpaze();ciz();
  if(location.hash.startsWith(KH))linkAc();
  fetch('haber.json').then(r=>r.json()).then(x=>{H=x;const g=gorunum();seritCiz();if(g==='g')gelismeCiz();else if(g==='k')kahramanCiz()}).catch(()=>{H=null;if(gorunum()==='g')gelismeCiz()});
 }).catch(()=>{$('#yuk').textContent='Veri yüklenemedi. Sayfayı yenileyin.'});
