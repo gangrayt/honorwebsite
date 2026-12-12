@@ -62,6 +62,12 @@ Ortak yardımcılar (`al`, `wikitext`, `infobox`) ve sözlükler (`UZ`, `BOLGE`,
 - `haber[]`: `id` (resmî `content_id`), `tarih`, `tur` (`kahraman` | `yama`), `baslik`, `madde[]` (resmî metinden 2–5 kısa, olgusal madde), `kahraman[]` (sitedeki `ad` ile; rehberde yoksa sayfada "Yakında" yazar), `url` (resmî Türkçe haber). Yeniden eskiye sıralı.
 - `atlanan[]`: bakılıp alınmayan haber kimlikleri.
 
+## Kanal videoları
+- Kanal sayfasındaki "Videolar" `video.json`'dan gelir. Güncellemek: `python3 araclar/video.py` (kullanıcı "videoları güncelle" deyince; zamanlanmış görev yok).
+- Kaynak: kanalın RSS akışı `https://www.youtube.com/feeds/videos.xml?channel_id=UCEroXG9H6PLvwKZYtjSjTbQ` (son 15 video, anahtar gerekmez). YouTube akışı tarayıcıdan okunamıyor (CORS), bu yüzden dosyaya yazılır.
+- `video.json`: `guncel`, `video[]`: `id, tarih, baslik, ozet` (açıklamanın ilk paragrafı), `shorts`, `kahraman[]` (başlık ya da açıklamada adı geçen kahramanlar). Akıştan düşen eski videolar dosyada kalır; kanaldan silinen video elle çıkarılır.
+- Kartta küçük resim `maxresdefault`, yoksa `mqdefault`. Oynatıcı yalnız tıklanınca yüklenir (`youtube-nocookie.com`). Kahraman penceresinde o kahramanın videoları "Kanalda" başlığıyla görünür.
+
 ## Gelişmeleri kontrol etmek
 Zamanlanmış görev yok; kullanıcı "gelişmeleri kontrol et" deyince yapılır.
 1. `git pull --ff-only origin main`.
@@ -105,4 +111,5 @@ Zamanlanmış görev yok; kullanıcı "gelişmeleri kontrol et" deyince yapılı
 - 2026-12-10: "Sayaçlar" sekmesinin adı "Strateji" oldu (kullanıcı istedi); adresler `#strateji/<ad>`, eskiler yönleniyor.
 - 2026-12-10: Eşyalara oyundaki simgeleri eklendi (wiki, `araclar/esya_ikon.py`): eşya kartları, tarif düğmeleri ve Strateji sayfasındaki dizilimler.
 - 2026-12-10: GoatCounter ziyaretçi sayacı eklendi; hesap kodu `gangra`, panel https://gangra.goatcounter.com.
+- 2026-12-12: Kanal sayfasına Videolar bölümü (`video.json`, `araclar/video.py`); ilk video Chano 9 Kill MVP. Kahraman penceresinde kanal videoları.
 - Not: Claude uygulamasının tarayıcı paneli gizliyken dialog `close` olayı gecikiyor; davranış denetimi görünür bir tarayıcıda (Playwright) yapılmalı.

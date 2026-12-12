@@ -11,6 +11,7 @@ Honor of Kings için Türkçe kahraman ve eşya rehberi: 113 kahraman (sınıf, 
 |---|---|
 | `index.html` | Sayfa (arama, süzgeçler, kahraman ayrıntısı) |
 | `veri.json` | Kahraman ve eşya verisi |
+| `video.json` | Kanal sayfasındaki videolar |
 | `haber.json` | Gelişmeler: yeni kahraman ve yama haberlerinin özetleri |
 | `ikon/` | Kahraman portreleri (176 piksel, WebP) |
 | `esya/` | Eşya simgeleri (96 piksel, WebP; topluluk wiki'sinden) |
@@ -19,6 +20,7 @@ Honor of Kings için Türkçe kahraman ve eşya rehberi: 113 kahraman (sınıf, 
 | `araclar/cek.py` | Veriyi kaynaklardan çeker |
 | `araclar/cevir.py` | Eşya özelliklerini ve pasiflerini Türkçeye çevirir |
 | `araclar/cek_tr.py`, `kahraman_tr.py`, `esya_tr.py` | Resmî Türkçe kahraman metinleri, eşya Türkçe adları ve açıklamaları |
+| `araclar/video.py` | Kanalın videolarını `video.json`'a yazar |
 | `araclar/haber.py` | Resmî Türkçe haberlerde yeni kahraman ve yama notu arar |
 | `araclar/kahraman_ekle.py` | Oyuna yeni gelen kahramanı `veri.json`'a ekler |
 | `araclar/ortak.py` | Betiklerin ortak yardımcıları ve sözlükleri |

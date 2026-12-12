@@ -211,6 +211,22 @@ dialog::backdrop{background:rgba(23,21,15,.35);backdrop-filter:blur(4px)}
 .hc.yakinda{padding-left:11px;border-style:dashed;color:var(--soft)}
 .kart .yeni{left:auto;right:10px;background:var(--ink);color:#fff}
 #hakkinda{padding-top:24px;padding-bottom:64px}
+.videolar{margin-top:28px}
+.vizgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.vk{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--golge);display:flex;flex-direction:column}
+.voynat{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#111;cursor:pointer}
+.voynat img{width:100%;height:100%;object-fit:cover;display:block}
+.oynat-ik{position:absolute;inset:0;margin:auto;width:68px;height:48px;border-radius:14px;background:#FF0033;display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.6);transition:transform .15s}
+.oynat-ik::after{content:"";border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.voynat:hover .oynat-ik{transform:scale(1.08)}
+.voynat .rz{position:absolute;top:10px;left:10px}
+.vk iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.valt{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.valt h3{font-size:17px;font-weight:800;margin:6px 0}
+.valt p{margin:0;font-size:14px;color:var(--soft)}
+.valt .hcler{margin-top:10px}
+.valt p,.valt .hcler{margin-bottom:14px}
+.valt .dtyb{margin-top:auto;align-self:flex-start}
 .kanal-kart{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--golge)}
 .afis{width:100%;height:auto;display:block;background:var(--resim)}
 .kanal{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 20px;align-items:center;padding:0 28px;margin-top:-44px}
@@ -319,6 +335,10 @@ footer .wm{height:18px;margin-bottom:12px}
    </div>
   </div>
  </div>
+ <div class="videolar" id="videolar" hidden>
+  <div class="sbaslik"><h2>Videolar</h2><a href="https://www.youtube.com/@GANGRAYOUTUBE/videos" target="_blank" rel="noopener">Kanalda tümü →</a></div>
+  <div class="vizgara" id="vizgara"></div>
+ </div>
 </section>
 
 <dialog id="dlg" aria-label="Kahraman ayrıntısı"></dialog>
@@ -351,7 +371,7 @@ const slug=h=>h.ad.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const sirala=(a,b)=>(b.benim-a.benim)||a.ad.localeCompare(b.ad,'tr');
 let liste=[],sonG=null,itildi=false,bekleyenIsik=null;
 // Gelişmeler haber.json'dan gelir (NOTLAR.md, "Gelişmeleri kontrol etmek"). Yüklenemezse şerit ve sekme boş kalır.
-let H,gtur='hepsi'; // H: undefined = yükleniyor, null = yüklenemedi
+let H,VD,gtur='hepsi'; // H: undefined = yükleniyor, null = yüklenemedi
 const TUR={kahraman:['k','Yeni kahraman'],yama:['y','Yama']};
 const trTarih=t=>new Date(t+'T12:00:00').toLocaleDateString('tr',{day:'numeric',month:'long',year:'numeric'});
 // Son 30 günde bir haberde geçen kahramanlar kartta "Yeni" rozetiyle görünür.
@@ -470,6 +490,7 @@ function detay(no,odak){
    ${h.yetenek.length?`<h4>Yetenekler</h4><div>${h.yetenek.map(y=>`<span class="etiket">${esc(y)}</span>`).join('')}</div>`:''}
    ${h.kostum.length?`<h4>Kostümler</h4><div>${h.kostum.map(y=>`<span class="etiket">${esc(y)}</span>`).join('')}</div>`:''}
    ${h.ozet?`<h4>Hikâye</h4><p class="ozet">${esc(h.ozet)}</p>`:''}
+   ${(()=>{const L=(VD?.video||[]).filter(v=>(v.kahraman||[]).includes(h.ad));return L.length?`<h4>Kanalda</h4><p class="ozet">${L.map(v=>`<a href="${esc(vAdres(v))}" target="_blank" rel="noopener">▶ ${esc(vBaslik(v.baslik))}</a>`).join('<br>')}</p>`:''})()}
    <h4>Kaynaklar</h4><p class="ozet"><a href="https://world.honorofkings.com/zlkdatasys/ip/hero/en/${esc(h.no)}.html">Resmî sayfa</a>${h.fandom?` · <a href="https://honor-of-kings.fandom.com/wiki/${esc(encodeURIComponent(h.fandom.replace(/ /g,'_')))}">Fandom</a>`:''}</p>
    <button class="paylas" id="paylas">🔗 Bağlantıyı kopyala</button> <a class="dtyb" href="#strateji/${esc(slug(h))}">Strateji ve eşyalar →</a>
   </div></div>`;
@@ -565,6 +586,14 @@ function sayacCiz(){
  ${KS.length?`<div class="sbolum"><h3>${esc(h.ad)} rakipteyse</h3><p>Karşı takımda ${esc(h.ad)} varsa alınabilecek eşyalar.</p><ol class="dizi">${KS.map(([a,g])=>esyaKart(a,g)).join('')}</ol></div>`:''}
  <p class="uyari">Sayaçlar topluluk wiki'sindeki "Partners and Counters" bölümünden alındı; bir kahraman başka birine karşı güçlü yazılmışsa öteki için ters yönü de gösterilir. Wiki'de bu bilgi çoğu kahraman için eksik. Eşya önerileri sınıfa göre genel önerilerdir, oyundaki meta dizilimleri değildir.</p>`;
 }
+// Kanal videoları (video.json, araclar/video.py ile). Oynatıcı yalnız tıklanınca yüklenir (çerezsiz youtube-nocookie).
+const vBaslik=t=>t.replace(/\s*#shorts\b/ig,'').replace(/\s*\|\s*Honor of Kings\s*$/i,'').trim();
+const vAdres=v=>v.shorts?`https://www.youtube.com/shorts/${v.id}`:`https://www.youtube.com/watch?v=${v.id}`;
+function videoCiz(){
+ const L=VD?.video||[];$('#videolar').hidden=!L.length;if(!L.length)return;
+ $('#vizgara').innerHTML=L.map(v=>`<article class="vk"><button class="voynat" data-vid="${esc(v.id)}" aria-label="Oynat: ${esc(vBaslik(v.baslik))}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg'" alt="" loading="lazy" width="1280" height="720"><span class="oynat-ik"></span>${v.shorts?'<span class="rz k">Shorts</span>':''}</button>
+  <div class="valt"><div class="hbu"><time datetime="${esc(v.tarih)}">${esc(trTarih(v.tarih))}</time></div><h3>${esc(vBaslik(v.baslik))}</h3>${v.ozet?`<p>${esc(v.ozet)}</p>`:''}${(v.kahraman||[]).length?`<div class="hcler">${v.kahraman.map(ad=>{const h=V.kahraman.find(k=>k.ad===ad);return h?`<a class="hc" href="${KH}${esc(slug(h))}">${h.ikon?`<img src="${esc(h.ikon)}" alt="" loading="lazy">`:''}<span>${esc(h.ad)}</span></a>`:''}).join('')}</div>`:''}<a class="dtyb" href="${esc(vAdres(v))}" target="_blank" rel="noopener">YouTube'da izle →</a></div></article>`).join('');
+}
 function rozetTur(x){const t=TUR[x.tur]||['','Duyuru'];return `<span class="rz ${t[0]}">${esc(t[1])}</span>`}
 function seritCiz(){
  const S=$('#serit'),L=(H?.haber||[]).slice(0,3);
@@ -586,11 +615,18 @@ function ciz(){
  seritCiz();
  if(gl){gelismeCiz();scrollTo(0,0);return}
  if(sy){sayacCiz();seciliGoster();scrollTo(0,0);return}
- if(h){$('#baglanti').innerHTML=BAGLANTI.map(b=>`<li><a href="${esc(b.url)}"><span class="ik" style="background:${esc(b.renk)}">${b.ikon}</span><span>${esc(b.ad)}<small>${esc(b.kim)}</small></span></a></li>`).join('');scrollTo(0,0);return}
+ if(h){videoCiz();$('#baglanti').innerHTML=BAGLANTI.map(b=>`<li><a href="${esc(b.url)}"><span class="ik" style="background:${esc(b.renk)}">${b.ikon}</span><span>${esc(b.ad)}<small>${esc(b.kim)}</small></span></a></li>`).join('');scrollTo(0,0);return}
  filtreCiz();
  g==='k'?kahramanCiz():esyaCiz(bekleyenIsik);bekleyenIsik=null;
 }
 $('#sara').addEventListener('input',()=>secimCiz());
+$('#vizgara').addEventListener('click',ev=>{
+ const b=ev.target.closest('.voynat');if(!b)return;
+ const f=document.createElement('iframe');
+ f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.vid)}?autoplay=1&rel=0`;
+ f.title=b.getAttribute('aria-label').replace(/^Oynat: /,'');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+ b.replaceWith(f);
+});
 $('#gsuz').addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(b){gtur=b.dataset.g;gelismeCiz()}});
 $('#spanel').addEventListener('click',ev=>{
  const g=ev.target.closest('[data-git]');if(!g)return;
@@ -659,6 +695,7 @@ fetch('veri.json').then(r=>r.json()).then(j=>{
  const [y,m,g]=j.tarih.split('-');$('#tarih').textContent=`veriler ${+g}.${+m}.${y} tarihinde çekildi`;
  eskiAdres();yelpaze();ciz();
  if(location.hash.startsWith(KH))linkAc();
+ fetch('video.json').then(r=>r.json()).then(x=>{VD=x;if(gorunum()==='h')videoCiz();if(location.hash.startsWith(KH)&&$('#dlg').open)linkAc()}).catch(()=>{VD=null});
  fetch('haber.json').then(r=>r.json()).then(x=>{H=x;const g=gorunum();seritCiz();if(g==='g')gelismeCiz();else if(g==='k')kahramanCiz()}).catch(()=>{H=null;if(gorunum()==='g')gelismeCiz()});
 }).catch(()=>{$('#yuk').textContent='Veri yüklenemedi. Sayfayı yenileyin.'});
 }

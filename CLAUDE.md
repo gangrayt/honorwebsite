@@ -8,4 +8,5 @@ GANGRA YOUTUBE kanalının Honor of Kings Türkçe rehberi. Tek sayfalık statik
 - Metinler Türkçe, kısa ve olgusal yazılır. Commit mesajları Türkçe olur.
 - Push yalnızca kullanıcı isteyince yapılır.
 - Kullanıcı "gelişmeleri kontrol et" (ya da benzerini) derse NOTLAR.md'deki "Gelişmeleri kontrol etmek" adımları izlenir. Zamanlanmış görev kurulmaz; kullanıcı istemedi.
+- Kullanıcı "videoları güncelle" derse `python3 araclar/video.py`, ardından denetim ve commit.
 - Yayın adresi: https://gangrayt.github.io/honorwebsite/
