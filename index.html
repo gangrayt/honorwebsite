@@ -221,6 +221,13 @@ dialog::backdrop{background:rgba(23,21,15,.35);backdrop-filter:blur(4px)}
 .voynat:hover .oynat-ik{transform:scale(1.08)}
 .voynat .rz{position:absolute;top:10px;left:10px}
 .vk iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.shorts{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin-top:12px}
+.shorts .vk{flex:0 0 180px;scroll-snap-align:start;border-radius:16px}
+.shorts .voynat,.shorts .vk iframe{aspect-ratio:9/16}
+.shorts .oynat-ik{width:52px;height:36px;border-radius:11px}
+.shorts .valt{padding:10px 12px 12px}
+.shorts .valt h3{font-size:14px;margin:4px 0 0;line-height:1.3}
+.vbas2{margin-top:26px}
 .valt{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
 .valt h3{font-size:17px;font-weight:800;margin:6px 0}
 .valt p{margin:0;font-size:14px;color:var(--soft)}
@@ -338,6 +345,8 @@ footer .wm{height:18px;margin-bottom:12px}
  <div class="videolar" id="videolar" hidden>
   <div class="sbaslik"><h2>Videolar</h2><a href="https://www.youtube.com/@GANGRAYOUTUBE/videos" target="_blank" rel="noopener">Kanalda tümü →</a></div>
   <div class="vizgara" id="vizgara"></div>
+  <div id="shortsKap" hidden><div class="sbaslik vbas2"><h2>Shorts</h2><a href="https://www.youtube.com/@GANGRAYOUTUBE/shorts" target="_blank" rel="noopener">Kanalda tümü →</a></div>
+  <div class="shorts" id="shortsgara"></div></div>
  </div>
 </section>
 
@@ -490,7 +499,7 @@ function detay(no,odak){
    ${h.yetenek.length?`<h4>Yetenekler</h4><div>${h.yetenek.map(y=>`<span class="etiket">${esc(y)}</span>`).join('')}</div>`:''}
    ${h.kostum.length?`<h4>Kostümler</h4><div>${h.kostum.map(y=>`<span class="etiket">${esc(y)}</span>`).join('')}</div>`:''}
    ${h.ozet?`<h4>Hikâye</h4><p class="ozet">${esc(h.ozet)}</p>`:''}
-   ${(()=>{const L=(VD?.video||[]).filter(v=>(v.kahraman||[]).includes(h.ad));return L.length?`<h4>Kanalda</h4><p class="ozet">${L.map(v=>`<a href="${esc(vAdres(v))}" target="_blank" rel="noopener">▶ ${esc(vBaslik(v.baslik))}</a>`).join('<br>')}</p>`:''})()}
+   ${(()=>{const L=(VD?.video||[]).filter(v=>(v.kahraman||[]).includes(h.ad)).sort((a,b)=>a.shorts-b.shorts);return L.length?`<h4>Kanalda</h4><p class="ozet">${L.map(v=>`<a href="${esc(vAdres(v))}" target="_blank" rel="noopener">▶ ${v.shorts?'Shorts: ':''}${esc(vBaslik(v.baslik))}</a>`).join('<br>')}</p>`:''})()}
    <h4>Kaynaklar</h4><p class="ozet"><a href="https://world.honorofkings.com/zlkdatasys/ip/hero/en/${esc(h.no)}.html">Resmî sayfa</a>${h.fandom?` · <a href="https://honor-of-kings.fandom.com/wiki/${esc(encodeURIComponent(h.fandom.replace(/ /g,'_')))}">Fandom</a>`:''}</p>
    <button class="paylas" id="paylas">🔗 Bağlantıyı kopyala</button> <a class="dtyb" href="#strateji/${esc(slug(h))}">Strateji ve eşyalar →</a>
   </div></div>`;
@@ -591,7 +600,10 @@ const vBaslik=t=>t.replace(/\s*#shorts\b/ig,'').replace(/\s*\|\s*Honor of Kings\
 const vAdres=v=>v.shorts?`https://www.youtube.com/shorts/${v.id}`:`https://www.youtube.com/watch?v=${v.id}`;
 function videoCiz(){
  const L=VD?.video||[];$('#videolar').hidden=!L.length;if(!L.length)return;
- $('#vizgara').innerHTML=L.map(v=>`<article class="vk"><button class="voynat" data-vid="${esc(v.id)}" aria-label="Oynat: ${esc(vBaslik(v.baslik))}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg'" alt="" loading="lazy" width="1280" height="720"><span class="oynat-ik"></span>${v.shorts?'<span class="rz k">Shorts</span>':''}</button>
+ const U=L.filter(v=>!v.shorts),S=L.filter(v=>v.shorts);
+ $('#vizgara').hidden=!U.length;$('#shortsKap').hidden=!S.length;
+ $('#shortsgara').innerHTML=S.map(v=>`<article class="vk"><button class="voynat" data-vid="${esc(v.id)}" aria-label="Oynat: ${esc(vBaslik(v.baslik))}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/oardefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'" alt="" loading="lazy" width="1080" height="1920"><span class="oynat-ik"></span></button><div class="valt"><div class="hbu"><time datetime="${esc(v.tarih)}">${esc(trTarih(v.tarih))}</time></div><h3>${esc(vBaslik(v.baslik))}</h3></div></article>`).join('');
+ $('#vizgara').innerHTML=U.map(v=>`<article class="vk"><button class="voynat" data-vid="${esc(v.id)}" aria-label="Oynat: ${esc(vBaslik(v.baslik))}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg'" alt="" loading="lazy" width="1280" height="720"><span class="oynat-ik"></span></button>
   <div class="valt"><div class="hbu"><time datetime="${esc(v.tarih)}">${esc(trTarih(v.tarih))}</time></div><h3>${esc(vBaslik(v.baslik))}</h3>${v.ozet?`<p>${esc(v.ozet)}</p>`:''}${(v.kahraman||[]).length?`<div class="hcler">${v.kahraman.map(ad=>{const h=V.kahraman.find(k=>k.ad===ad);return h?`<a class="hc" href="${KH}${esc(slug(h))}">${h.ikon?`<img src="${esc(h.ikon)}" alt="" loading="lazy">`:''}<span>${esc(h.ad)}</span></a>`:''}).join('')}</div>`:''}<a class="dtyb" href="${esc(vAdres(v))}" target="_blank" rel="noopener">YouTube'da izle →</a></div></article>`).join('');
 }
 function rozetTur(x){const t=TUR[x.tur]||['','Duyuru'];return `<span class="rz ${t[0]}">${esc(t[1])}</span>`}
@@ -620,7 +632,7 @@ function ciz(){
  g==='k'?kahramanCiz():esyaCiz(bekleyenIsik);bekleyenIsik=null;
 }
 $('#sara').addEventListener('input',()=>secimCiz());
-$('#vizgara').addEventListener('click',ev=>{
+for(const g of['#vizgara','#shortsgara'])$(g).addEventListener('click',ev=>{
  const b=ev.target.closest('.voynat');if(!b)return;
  const f=document.createElement('iframe');
  f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.vid)}?autoplay=1&rel=0`;

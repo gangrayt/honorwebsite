@@ -66,7 +66,8 @@ Ortak yardımcılar (`al`, `wikitext`, `infobox`) ve sözlükler (`UZ`, `BOLGE`,
 - Kanal sayfasındaki "Videolar" `video.json`'dan gelir. Güncellemek: `python3 araclar/video.py` (kullanıcı "videoları güncelle" deyince; zamanlanmış görev yok).
 - Kaynak: kanalın RSS akışı `https://www.youtube.com/feeds/videos.xml?channel_id=UCEroXG9H6PLvwKZYtjSjTbQ` (son 15 video, anahtar gerekmez). YouTube akışı tarayıcıdan okunamıyor (CORS), bu yüzden dosyaya yazılır.
 - `video.json`: `guncel`, `video[]`: `id, tarih, baslik, ozet` (açıklamanın ilk paragrafı), `shorts`, `kahraman[]` (başlık ya da açıklamada adı geçen kahramanlar). Akıştan düşen eski videolar dosyada kalır; kanaldan silinen video elle çıkarılır.
-- Kartta küçük resim `maxresdefault`, yoksa `mqdefault`. Oynatıcı yalnız tıklanınca yüklenir (`youtube-nocookie.com`). Kahraman penceresinde o kahramanın videoları "Kanalda" başlığıyla görünür.
+- Uzun videolar "Videolar" ızgarasında, Shorts'lar altta yana kayan "Shorts" şeridinde dikey kartlarla durur.
+- Kartta küçük resim `maxresdefault`, yoksa `mqdefault`. Shorts'ta dikey kapak `oardefault` (1080×1920), yoksa `hqdefault`. Oynatıcı yalnız tıklanınca yüklenir (`youtube-nocookie.com`). Kahraman penceresinde o kahramanın videoları "Kanalda" başlığıyla görünür.
 
 ## Gelişmeleri kontrol etmek
 Zamanlanmış görev yok; kullanıcı "gelişmeleri kontrol et" deyince yapılır.
@@ -113,3 +114,4 @@ Zamanlanmış görev yok; kullanıcı "gelişmeleri kontrol et" deyince yapılı
 - 2026-12-10: GoatCounter ziyaretçi sayacı eklendi; hesap kodu `gangra`, panel https://gangra.goatcounter.com.
 - 2026-12-12: Kanal sayfasına Videolar bölümü (`video.json`, `araclar/video.py`); ilk video Chano 9 Kill MVP. Kahraman penceresinde kanal videoları.
 - Not: Claude uygulamasının tarayıcı paneli gizliyken dialog `close` olayı gecikiyor; davranış denetimi görünür bir tarayıcıda (Playwright) yapılmalı.
+- 2026-12-14: Kanal sayfasına ikinci uzun video (Marco Polo) ve 8 Shorts. Shorts'lar ayrı, yana kayan dikey şeritte; kahraman penceresinde önce uzun videolar.
